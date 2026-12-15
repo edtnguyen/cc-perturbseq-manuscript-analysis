@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Deliverable file hashes relative to this directory; excludes this manifest itself",
+  "files": [
+    {
+      "path": "CODEX_HANDOFF.md",
+      "bytes": 22075,
+      "sha256": "2c383b3af14b6722fcd0cd7199f88eee073b01ce91475d38f92a7d8fe511b2c7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 913,
+      "sha256": "a85a642be2641e51821e117a5704758a4bfdf42a159bfbd36976f064863070ed"
+    },
+    {
+      "path": "audit/preprocessing.json",
+      "bytes": 57222,
+      "sha256": "04aa4666200755e468c2eee601bf60cf44d6c514d386cff5d03aafe3337d312e"
+    },
+    {
+      "path": "audit/preprocessing.md",
+      "bytes": 12658,
+      "sha256": "c3958b262d545aadf9e1f60b656529d7a705587a0ca3e82d06c49160b3818ada"
+    },
+    {
+      "path": "audit/programs.json",
+      "bytes": 40485,
+      "sha256": "e347ac25ce6bae8eb21d01b5b8951c121dd217687e18b729a93f01e93f94eb31"
+    },
+    {
+      "path": "audit/programs.md",
+      "bytes": 15199,
+      "sha256": "555043b42c289b314bd0ac85a349ec8807e0303491361d4fd459e7b31c5650f5"
+    },
+    {
+      "path": "audit/statistics.json",
+      "bytes": 27728,
+      "sha256": "bce35db277e17bbbb4575d22bc78b0226d0658124989cba7a6bee1def0cfba17"
+    },
+    {
+      "path": "audit/statistics.md",
+      "bytes": 13855,
+      "sha256": "9d680f1b6d49ef47b75a9738b07e3b37ba13f22154fab48cb7bc6a56e4a4967c"
+    },
+    {
+      "path": "campaign_plan.json",
+      "bytes": 17370,
+      "sha256": "f893e38c741c42b0d43274c1fd2cb423105fb9e197a7cd0e0371205f88653166"
+    },
+    {
+      "path": "fitter_compatibility.json",
+      "bytes": 4385,
+      "sha256": "59257b6f418d30d00830cf62d547e97336ab02e727debbb7692d4c821d0a0990"
+    },
+    {
+      "path": "native_data_contract.json",
+      "bytes": 70618,
+      "sha256": "cafdff9f7794b79c688903c7cc05ebf65b936a98ab2e1e02d33496bff3160d13"
+    },
+    {
+      "path": "schemas/handoff.schema.json",
+      "bytes": 10434,
+      "sha256": "e13c31c3078b4ed98036e66300f85b397631425e051c29f933df6bbb278662fd"
+    },
+    {
+      "path": "scripts/preflight_native.py",
+      "bytes": 33652,
+      "sha256": "913725473c87147206203402323b4a2fcd844ccde65bb927e433ae9e19e40a39"
+    },
+    {
+      "path": "scripts/preflight_native.sbatch",
+      "bytes": 1044,
+      "sha256": "5fd28f20acee1df8adf6b5659ae9f28cd6c6a448084a7d2ab67aa12cd4c6741d"
+    },
+    {
+      "path": "scripts/test_preflight_native.py",
+      "bytes": 16013,
+      "sha256": "43c23a38a828b35dfe807317a1e2d8f5791ed2721de8c45fb75793cc7f37a458"
+    },
+    {
+      "path": "scripts/validate_handoff.py",
+      "bytes": 5901,
+      "sha256": "41f81f2f3a7507380795411441730ecc10c375ea0f6143c748bc06608d4d19d8"
+    },
+    {
+      "path": "source_provenance.json",
+      "bytes": 9074,
+      "sha256": "0e35f6c85ab11e9429ecbd4157cfbadcb60093981aaaa20462578de64b34eb9d"
+    },
+    {
+      "path": "verification/handoff_validation.json",
+      "bytes": 1305,
+      "sha256": "599df04e747f60464ed68a28d5a408166143e87790286e186eaad4ce308af3b9"
+    },
+    {
+      "path": "verification/preflight_native_unittest.txt",
+      "bytes": 2773,
+      "sha256": "a8fe8c5ade709de5d2866dd856a990f4dfbbd0bc173264f1e25e2f3bfc41e8cc"
+    },
+    {
+      "path": "verification/preflight_native_verification.json",
+      "bytes": 701,
+      "sha256": "9cc75e904425386a9377266d72ada4c15aa4064c0abf418cd1474296ee815097"
+    }
+  ]
+}

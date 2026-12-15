@@ -1,0 +1,1822 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "pah_native_ip_gv_k30_2026_12_15",
+  "created_date": "2026-12-15",
+  "source_commit": "e115c2d19eca6c96ced81ffd17b10ea1adef4b23",
+  "status": "SOURCE_AUDITED_DATA_UNVERIFIED_FIT_BLOCKED",
+  "native_base_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype",
+  "artifacts": [
+    {
+      "artifact_id": "IP_GFP_raw_10x",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GFP/filtered_feature_bc_matrix.h5",
+      "role": "original_10x_cellranger_filtered_input",
+      "schema": {
+        "modalities": [
+          "Gene Expression",
+          "CRISPR Guide Capture"
+        ],
+        "historical_cells": 19508,
+        "note": "raw here means raw UMI values in a Cell Ranger filtered-feature file, not raw droplets/FASTQ"
+      },
+      "historical_evidence_status": "recorded_successful_read",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P04",
+        "P07"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_qc_rna",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/IP_GFP/rna_after_expression_qc_all_cells.h5ad",
+      "role": "all_rna_qc_cells_before_guide_assignment",
+      "schema": {
+        "n_obs": 19273,
+        "n_vars": 33696,
+        "X": "raw UMI counts CSR",
+        "layers.counts": "raw UMI counts CSR",
+        "obs_names": "unprefixed original barcode"
+      },
+      "historical_evidence_status": "write_code_and_later_read_in_completed_notebook",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P05",
+        "P06",
+        "P07",
+        "P12"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_qc_guide",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/IP_GFP/guide_after_expression_qc_all_cells.h5ad",
+      "role": "all_rna_qc_cells_before_guide_assignment",
+      "schema": {
+        "n_obs": 19273,
+        "n_vars": 96,
+        "X": "raw UMI counts CSR",
+        "layers.counts": "raw UMI counts CSR",
+        "obs_names": "unprefixed original barcode"
+      },
+      "historical_evidence_status": "write_code_and_later_read_in_completed_notebook",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P05",
+        "P06",
+        "P07",
+        "P12"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_sceptre_transfer",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/IP_GFP/sceptre_transfer/",
+      "role": "python_to_R_exact_order_transfer",
+      "schema": {
+        "response_matrix.mtx": "genes x cells, raw RNA counts",
+        "grna_matrix.mtx": "guides x cells, raw guide UMIs",
+        "gene_names.txt": "RNA var_names order",
+        "response_names.txt": "RNA symbol order",
+        "guide_names.txt": "guide var_names order",
+        "cell_names.txt": "cell order",
+        "guide_mapping.csv": [
+          "grna_id",
+          "grna_target"
+        ]
+      },
+      "historical_evidence_status": "recorded_write_and_read_calls",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P06",
+        "P08"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_sceptre_result",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/IP_GFP/sceptre_assignment/",
+      "role": "guide_assignment_recovery",
+      "schema": {
+        "sceptre_assignment_object.rds": "R SCEPTRE object",
+        "grna_assignment_matrix.mtx": "96 x n_qc_cells numeric binary; guides x cells",
+        "assignment_guide_names.txt": "matrix row order",
+        "assignment_cell_names.txt": "matrix column order",
+        "assignment_cell_summary.csv": [
+          "barcode",
+          "n_assigned_guides"
+        ],
+        "grna_assignments_long.csv": [
+          "barcode",
+          "grna_id"
+        ],
+        "R_sessionInfo.txt": "R environment provenance; inspect on Sherlock"
+      },
+      "historical_evidence_status": "recorded_write_and_read_calls",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P09",
+        "P10",
+        "P12"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_all_qc_h5mu",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/IP_GFP/IP_GFP_all_qc_with_sceptre.h5mu",
+      "role": "recover_unassigned_and_assigned_QC_cells",
+      "schema": {
+        "modalities": [
+          "rna",
+          "guide"
+        ],
+        "n_obs": 19273,
+        "obs_names": "original barcode, not globally prefixed",
+        "includes_no_assignment_cells": true,
+        "rna_n_vars": 33696,
+        "guide_n_vars": 96,
+        "rna.X": "raw RNA UMI counts",
+        "rna.layers.counts": "raw RNA UMI counts",
+        "guide.X": "raw guide UMI counts",
+        "guide.layers.sceptre_assignment": "binary cells x guides",
+        "guide.layers.assigned_counts": "raw guide counts masked by assignment",
+        "rna.obsm.guide_assignments": "binary cells x guides",
+        "rna.obsm.target_assignments": "binary target union; order in uns[target_names]"
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P13"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_guide_positive_h5mu",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/IP_GFP/IP_GFP_guide_positive.h5mu",
+      "role": "per_mouse_assigned_cells",
+      "schema": {
+        "modalities": [
+          "rna",
+          "guide"
+        ],
+        "n_obs": 2849,
+        "obs_names": "sample_id:barcode",
+        "rna_n_vars": 33696,
+        "guide_n_vars": 96,
+        "rna.X": "raw RNA UMI counts",
+        "rna.layers.counts": "raw RNA UMI counts",
+        "guide.X": "raw guide UMI counts",
+        "guide.layers.sceptre_assignment": "binary cells x guides",
+        "guide.layers.assigned_counts": "raw guide counts masked by assignment",
+        "rna.obsm.guide_assignments": "binary cells x guides",
+        "rna.obsm.target_assignments": "binary target union; order in uns[target_names]"
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P14",
+        "P15"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_long_assignments",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/IP_GFP/grna_assignments.csv",
+      "role": "enriched_cell_guide_long_table",
+      "schema": {
+        "columns": [
+          "sample_id",
+          "barcode",
+          "grna_id",
+          "grna_target",
+          "guide_umi_count"
+        ],
+        "barcode": "original barcode; join with sample_id",
+        "row_unit": "one assigned cell-guide pair"
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P13"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_positive_metadata",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/IP_GFP/IP_GFP_guide_positive_cell_metadata.tsv",
+      "role": "cell_metadata",
+      "schema": {
+        "index": "sample-prefixed cell ID",
+        "n_rows": 2849,
+        "columns": "RNA QC metrics plus assignment summaries"
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P14"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "GV_GFP_raw_10x",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/GV_GFP/filtered_feature_bc_matrix.h5",
+      "role": "original_10x_cellranger_filtered_input",
+      "schema": {
+        "modalities": [
+          "Gene Expression",
+          "CRISPR Guide Capture"
+        ],
+        "historical_cells": 14650,
+        "note": "raw here means raw UMI values in a Cell Ranger filtered-feature file, not raw droplets/FASTQ"
+      },
+      "historical_evidence_status": "recorded_successful_read",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P04",
+        "P07"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "GV_GFP_qc_rna",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/GV_GFP/rna_after_expression_qc_all_cells.h5ad",
+      "role": "all_rna_qc_cells_before_guide_assignment",
+      "schema": {
+        "n_obs": 14475,
+        "n_vars": 33696,
+        "X": "raw UMI counts CSR",
+        "layers.counts": "raw UMI counts CSR",
+        "obs_names": "unprefixed original barcode"
+      },
+      "historical_evidence_status": "write_code_and_later_read_in_completed_notebook",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P05",
+        "P06",
+        "P07",
+        "P12"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "GV_GFP_qc_guide",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/GV_GFP/guide_after_expression_qc_all_cells.h5ad",
+      "role": "all_rna_qc_cells_before_guide_assignment",
+      "schema": {
+        "n_obs": 14475,
+        "n_vars": 96,
+        "X": "raw UMI counts CSR",
+        "layers.counts": "raw UMI counts CSR",
+        "obs_names": "unprefixed original barcode"
+      },
+      "historical_evidence_status": "write_code_and_later_read_in_completed_notebook",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P05",
+        "P06",
+        "P07",
+        "P12"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "GV_GFP_sceptre_transfer",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/GV_GFP/sceptre_transfer/",
+      "role": "python_to_R_exact_order_transfer",
+      "schema": {
+        "response_matrix.mtx": "genes x cells, raw RNA counts",
+        "grna_matrix.mtx": "guides x cells, raw guide UMIs",
+        "gene_names.txt": "RNA var_names order",
+        "response_names.txt": "RNA symbol order",
+        "guide_names.txt": "guide var_names order",
+        "cell_names.txt": "cell order",
+        "guide_mapping.csv": [
+          "grna_id",
+          "grna_target"
+        ]
+      },
+      "historical_evidence_status": "recorded_write_and_read_calls",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P06",
+        "P08"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "GV_GFP_sceptre_result",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/GV_GFP/sceptre_assignment/",
+      "role": "guide_assignment_recovery",
+      "schema": {
+        "sceptre_assignment_object.rds": "R SCEPTRE object",
+        "grna_assignment_matrix.mtx": "96 x n_qc_cells numeric binary; guides x cells",
+        "assignment_guide_names.txt": "matrix row order",
+        "assignment_cell_names.txt": "matrix column order",
+        "assignment_cell_summary.csv": [
+          "barcode",
+          "n_assigned_guides"
+        ],
+        "grna_assignments_long.csv": [
+          "barcode",
+          "grna_id"
+        ],
+        "R_sessionInfo.txt": "R environment provenance; inspect on Sherlock"
+      },
+      "historical_evidence_status": "recorded_write_and_read_calls",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P09",
+        "P10",
+        "P12"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "GV_GFP_all_qc_h5mu",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/GV_GFP/GV_GFP_all_qc_with_sceptre.h5mu",
+      "role": "recover_unassigned_and_assigned_QC_cells",
+      "schema": {
+        "modalities": [
+          "rna",
+          "guide"
+        ],
+        "n_obs": 14475,
+        "obs_names": "original barcode, not globally prefixed",
+        "includes_no_assignment_cells": true,
+        "rna_n_vars": 33696,
+        "guide_n_vars": 96,
+        "rna.X": "raw RNA UMI counts",
+        "rna.layers.counts": "raw RNA UMI counts",
+        "guide.X": "raw guide UMI counts",
+        "guide.layers.sceptre_assignment": "binary cells x guides",
+        "guide.layers.assigned_counts": "raw guide counts masked by assignment",
+        "rna.obsm.guide_assignments": "binary cells x guides",
+        "rna.obsm.target_assignments": "binary target union; order in uns[target_names]"
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P13"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "GV_GFP_guide_positive_h5mu",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/GV_GFP/GV_GFP_guide_positive.h5mu",
+      "role": "per_mouse_assigned_cells",
+      "schema": {
+        "modalities": [
+          "rna",
+          "guide"
+        ],
+        "n_obs": 1246,
+        "obs_names": "sample_id:barcode",
+        "rna_n_vars": 33696,
+        "guide_n_vars": 96,
+        "rna.X": "raw RNA UMI counts",
+        "rna.layers.counts": "raw RNA UMI counts",
+        "guide.X": "raw guide UMI counts",
+        "guide.layers.sceptre_assignment": "binary cells x guides",
+        "guide.layers.assigned_counts": "raw guide counts masked by assignment",
+        "rna.obsm.guide_assignments": "binary cells x guides",
+        "rna.obsm.target_assignments": "binary target union; order in uns[target_names]"
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P14",
+        "P15"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "GV_GFP_long_assignments",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/GV_GFP/grna_assignments.csv",
+      "role": "enriched_cell_guide_long_table",
+      "schema": {
+        "columns": [
+          "sample_id",
+          "barcode",
+          "grna_id",
+          "grna_target",
+          "guide_umi_count"
+        ],
+        "barcode": "original barcode; join with sample_id",
+        "row_unit": "one assigned cell-guide pair"
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P13"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "GV_GFP_positive_metadata",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/GV_GFP/GV_GFP_guide_positive_cell_metadata.tsv",
+      "role": "cell_metadata",
+      "schema": {
+        "index": "sample-prefixed cell ID",
+        "n_rows": 1246,
+        "columns": "RNA QC metrics plus assignment summaries"
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P14"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "guide_metadata_fallback",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GFP/crispr/ePAH1_gRNA.csv",
+      "role": "conditional_guide_target_fallback",
+      "schema": {
+        "id_candidates": [
+          "id",
+          "guide_id",
+          "grna_id",
+          "feature_id"
+        ],
+        "target_candidates": [
+          "target_gene_name",
+          "intended_target_name",
+          "grna_target",
+          "target"
+        ],
+        "assumption": "same guide library for both mice"
+      },
+      "historical_evidence_status": "code_reference_only_usage_not_demonstrated",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P02",
+        "P03"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "combined_raw_h5mu",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/combined/IP_GFP_GV_GFP_guide_positive_raw_counts.h5mu",
+      "role": "canonical_raw_multimodal_data",
+      "schema": {
+        "modalities": [
+          "rna",
+          "guide"
+        ],
+        "n_obs": 4095,
+        "rna_n_vars": 16866,
+        "guide_n_vars": 96
+      },
+      "historical_evidence_status": "recorded_saved_path",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P17",
+        "P18"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": [
+        "raw_counts_recovery_if_canonical_h5ad_unavailable"
+      ]
+    },
+    {
+      "artifact_id": "combined_cnmf_input",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/combined/IP_GFP_GV_GFP_guide_positive_cNMF_input.h5ad",
+      "role": "raw_counts_cnmf_input_and_fitting_cell_metadata",
+      "schema": {
+        "n_obs": 4095,
+        "n_vars": 16866,
+        "X_dtype": "float32",
+        "X_storage": "CSR",
+        "X_units": "raw RNA UMI counts",
+        "layers.counts": "raw RNA UMI counts",
+        "obsm.guide_counts": [
+          4095,
+          96
+        ],
+        "obsm.guide_assignments": [
+          4095,
+          96
+        ],
+        "obsm.assigned_guide_counts": [
+          4095,
+          96
+        ],
+        "obsm.target_assignments": [
+          4095,
+          17
+        ],
+        "obsm.target_assigned_guide_counts": [
+          4095,
+          17
+        ],
+        "uns": [
+          "guide_names",
+          "guide_targets",
+          "target_names"
+        ]
+      },
+      "historical_evidence_status": "recorded_saved_path_and_successful_reread",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P17",
+        "P18",
+        "P20"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": [
+        "native_preflight",
+        "native_effect_estimation"
+      ]
+    },
+    {
+      "artifact_id": "combined_guide_h5ad",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/combined/IP_GFP_GV_GFP_guide_modality.h5ad",
+      "role": "raw_guide_counts_and_binary_assignments",
+      "schema": {
+        "n_obs": 4095,
+        "n_vars": 96,
+        "X": "raw guide UMI counts",
+        "layers.counts": "raw guide UMI counts",
+        "layers.sceptre_assignment": "binary assignment",
+        "layers.assigned_counts": "X multiplied elementwise by assignment",
+        "var": [
+          "grna_id",
+          "grna_target"
+        ]
+      },
+      "historical_evidence_status": "recorded_saved_path",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P17",
+        "P18"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_GV_GFP_guide_positive_cell_metadata.tsv",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/combined/IP_GFP_GV_GFP_guide_positive_cell_metadata.tsv",
+      "role": "combined_cell_metadata",
+      "schema": {
+        "index": "sample_id:barcode",
+        "n_rows": 4095
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P17",
+        "P19"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_GV_GFP_guide_metadata.tsv",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/combined/IP_GFP_GV_GFP_guide_metadata.tsv",
+      "role": "combined_guide_metadata",
+      "schema": {
+        "index": "guide feature ID",
+        "columns_include": [
+          "grna_id",
+          "grna_target"
+        ],
+        "n_rows": 96
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P17",
+        "P19"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_GV_GFP_grna_assignments_long.csv",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/combined/IP_GFP_GV_GFP_grna_assignments_long.csv",
+      "role": "combined_cell_guide_long_assignments",
+      "schema": {
+        "columns": [
+          "sample_id",
+          "barcode",
+          "grna_id",
+          "grna_target",
+          "guide_umi_count"
+        ],
+        "barcode": "original barcode; sample_id required for global join"
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P17",
+        "P19"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "validation_summary.tsv",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/combined/validation_summary.tsv",
+      "role": "combined_validation_summary",
+      "schema": {
+        "n_cells": 4095,
+        "n_rna_genes": 16866,
+        "n_guides": 96,
+        "n_targets_including_control": 17
+      },
+      "historical_evidence_status": "write_code_in_completed_notebook_cell",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P17",
+        "P19"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "preprocessing_summary",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/preprocessing_summary.tsv",
+      "role": "per_mouse_QC_summary",
+      "schema": {
+        "columns": [
+          "sample_id",
+          "raw_cells",
+          "after_expression_qc",
+          "rna_qc_retention_rate",
+          "rna_features",
+          "guide_features_nonzero",
+          "cells_with_any_raw_guide_umi",
+          "fraction_with_any_raw_guide_umi"
+        ]
+      },
+      "historical_evidence_status": "recorded_notebook_display_after_write",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P07"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "assignment_summary",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/assignment_summary.tsv",
+      "role": "per_mouse_assignment_summary",
+      "schema": {
+        "columns": [
+          "sample_id",
+          "cells_entering_sceptre",
+          "cells_with_any_raw_guide_umi",
+          "cells_with_assigned_guide",
+          "assignment_rate_all_qc",
+          "assignment_rate_among_raw_guide_positive",
+          "single_guide_cells",
+          "multiple_guide_cells",
+          "guides_in_matrix"
+        ]
+      },
+      "historical_evidence_status": "recorded_notebook_display_after_write",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "P14",
+        "P15"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "selected_cnmf_h5mu",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Inference/adata/cNMF_30_2_0.h5mu",
+      "role": "fixed_native_program_dictionary_and_cell_usage",
+      "schema": {
+        "modalities": [
+          "rna",
+          "cNMF"
+        ],
+        "rna_shape": [
+          4095,
+          16866
+        ],
+        "cNMF_shape": [
+          4095,
+          30
+        ],
+        "cNMF.X": "nonnegative program usage, validated by notebook then floor/row-normalized for CRT",
+        "cNMF.varm.loadings": "present; orientation/gene labels must be inspected",
+        "cNMF.uns": [
+          "guide_names",
+          "guide_targets",
+          "var_names"
+        ],
+        "cNMF.obsm": [
+          "X_pca",
+          "X_umap",
+          "guide_assignment"
+        ],
+        "rna.uns": [
+          "guide_names",
+          "guide_targets",
+          "perturbnmf_preparation",
+          "target_names"
+        ],
+        "obs_columns_added_after_raw_input": [
+          "sample",
+          "mouse"
+        ],
+        "observation_order": "rna.obs_names == cNMF.obs_names asserted"
+      },
+      "historical_evidence_status": "recorded_successful_read",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": [
+        "native_preflight",
+        "native_effect_estimation"
+      ]
+    },
+    {
+      "artifact_id": "baseline_calibration",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/calibration/{variant}/{mouse}/",
+      "role": "baseline_CRT_NTC_calibration",
+      "schema": {
+        "variants": [
+          "none",
+          "rna_qc",
+          "rna_qc_guides",
+          "rna_qc_guides_hb"
+        ],
+        "mice": [
+          "IP_GFP",
+          "GV_GFP"
+        ],
+        "files": [
+          "ntc_empirical_pvalues.npy",
+          "ntc_skew_pvalues.npy",
+          "crt_null_pvalues.npy",
+          "ntc_empirical_pvalues_wide.tsv",
+          "ntc_skew_pvalues_wide.tsv",
+          "config.json",
+          "calibration_qq.png"
+        ],
+        "npy_units": "flattened p-values, NOT effect standard errors or sampling covariance"
+      },
+      "historical_evidence_status": "write_code_and_recorded_calibration_outputs",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "C09",
+        "C10"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "baseline_calibration_summary",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/calibration/calibration_summary.tsv",
+      "role": "baseline_calibration_summary",
+      "schema": {
+        "key_columns": [
+          "variant",
+          "condition",
+          "pvalue_type"
+        ],
+        "condition_semantics": "mouse_id"
+      },
+      "historical_evidence_status": "write_code_and_recorded_summary",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "C11",
+        "C12"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "IP_GFP_baseline_CRT",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/discovery/rna_qc_guides/IP_GFP/target_program_CRT.tsv",
+      "role": "archived_baseline_target_program_effects_and_CRT_pvalues",
+      "schema": {
+        "columns": [
+          "target_name",
+          "program_name",
+          "p_empirical",
+          "beta_clr",
+          "p_skew",
+          "q_empirical_BH",
+          "q_skew_BH",
+          "approx_relative_log2fc",
+          "condition",
+          "primary_pvalue_type",
+          "primary_pvalue",
+          "primary_q_BH"
+        ],
+        "condition_semantics": "mouse_id",
+        "contains_control_target": true,
+        "standard_error_column": false,
+        "effect_covariance_file_written_by_this_code": false
+      },
+      "historical_evidence_status": "write_code_and_successful_disk_reload_in_notebook",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "C13",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "GV_GFP_baseline_CRT",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/discovery/rna_qc_guides/GV_GFP/target_program_CRT.tsv",
+      "role": "archived_baseline_target_program_effects_and_CRT_pvalues",
+      "schema": {
+        "columns": [
+          "target_name",
+          "program_name",
+          "p_empirical",
+          "beta_clr",
+          "p_skew",
+          "q_empirical_BH",
+          "q_skew_BH",
+          "approx_relative_log2fc",
+          "condition",
+          "primary_pvalue_type",
+          "primary_pvalue",
+          "primary_q_BH"
+        ],
+        "condition_semantics": "mouse_id",
+        "contains_control_target": true,
+        "standard_error_column": false,
+        "effect_covariance_file_written_by_this_code": false
+      },
+      "historical_evidence_status": "write_code_and_successful_disk_reload_in_notebook",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "C13",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "baseline_cross_mouse",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/discovery/rna_qc_guides/cross_mouse_target_program_summary.tsv",
+      "role": "exploratory_two_mouse_signed_Stouffer_summary",
+      "schema": {
+        "key_columns": [
+          "target_name",
+          "program_name"
+        ],
+        "columns": [
+          "beta_IP_GFP",
+          "p_IP_GFP",
+          "q_IP_GFP",
+          "beta_GV_GFP",
+          "p_GV_GFP",
+          "q_GV_GFP",
+          "same_sign",
+          "signed_stouffer_z",
+          "signed_stouffer_p",
+          "signed_stouffer_q_BH"
+        ],
+        "effect_estimate_pooling": "none; only signed p-value combination"
+      },
+      "historical_evidence_status": "write_code_and_recorded_notebook_output",
+      "current_existence_verified": false,
+      "evidence_refs": [
+        "C14",
+        "C17",
+        "C18"
+      ],
+      "evidence_namespace": "audit/preprocessing.json",
+      "required_for": []
+    },
+    {
+      "artifact_id": "annotated_cell_assignments",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_annotated_cell_assignments.csv.gz",
+      "role": "Required for subtype-specific fitting; lacks sample column, join sample from H5MU/cluster assignments.",
+      "format": "csv.gz",
+      "schema": {
+        "columns": [
+          "cell_id (intended; inspect named-index behavior)",
+          "leiden",
+          "cell_annotation",
+          "cell_annotation_short",
+          "annotation_confidence",
+          "analysis_group",
+          "annotation_recommendation"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            2485,
+            2510
+          ],
+          "cell": 23,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            2575,
+            2578
+          ],
+          "cell": 23,
+          "evidence_kind": "historical_notebook_output"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": [
+        "arterial_preflight",
+        "subtype_effect_estimation"
+      ]
+    },
+    {
+      "artifact_id": "annotation_key",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_annotation_key.csv",
+      "role": "Cluster-to-label provenance and historical count cross-check.",
+      "format": "csv",
+      "schema": {
+        "columns": [
+          "leiden",
+          "annotation",
+          "short_label",
+          "confidence",
+          "analysis_group",
+          "recommendation",
+          "n_cells",
+          "fraction_cells",
+          "color"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            2450,
+            2483
+          ],
+          "cell": 23,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": []
+    },
+    {
+      "artifact_id": "cluster_assignments",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_cluster_assignments.csv.gz",
+      "role": "Cell/mouse/cluster join and QC.",
+      "format": "csv.gz",
+      "schema": {
+        "columns": [
+          "cell_id",
+          "leiden",
+          "sample",
+          "UMAP1",
+          "UMAP2",
+          "total_counts (if present)",
+          "n_genes_by_counts (if present)",
+          "pct_counts_mt (if present)",
+          "n_assigned_guides (if present)",
+          "n_assigned_targets (if present)"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1690,
+            1718
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1794,
+            1797
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1827,
+            1831
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": []
+    },
+    {
+      "artifact_id": "cluster_sample_composition",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_cluster_sample_composition.csv",
+      "role": "Per-mouse subtype support.",
+      "format": "csv",
+      "schema": {
+        "columns": [
+          "leiden",
+          "sample",
+          "n_cells",
+          "fraction_within_cluster"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1734,
+            1751
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1802,
+            1805
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": []
+    },
+    {
+      "artifact_id": "clustering_parameters",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_clustering_parameters.json",
+      "role": "Freeze actual PCA/count sources and clustering settings.",
+      "format": "json",
+      "schema": {
+        "columns": [
+          "count_source",
+          "pca_source",
+          "n_cells",
+          "n_genes_after_min_cells_filter",
+          "min_cells_per_gene",
+          "normalization",
+          "n_neighbors",
+          "n_pcs",
+          "leiden_resolution",
+          "random_state",
+          "DE_method",
+          "DE_multiple_testing",
+          "annotation_marker_filter"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1858,
+            1881
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": []
+    },
+    {
+      "artifact_id": "cluster_markers",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_top_markers_for_annotation.csv",
+      "role": "Review provisional subtype labels; not treatment-response coefficients.",
+      "format": "csv",
+      "schema": {
+        "columns": null
+      },
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1814,
+            1817
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1849,
+            1852
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": []
+    },
+    {
+      "artifact_id": "all_cluster_de",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_DE_all_genes.csv.gz",
+      "role": "Cluster-vs-rest DE, not perturbation-response table.",
+      "format": "csv.gz",
+      "schema": {
+        "columns": null
+      },
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1810,
+            1813
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1844,
+            1848
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": []
+    },
+    {
+      "artifact_id": "continuous_plot_data",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/IP_GV_P15_P9_P6_P12_continuous_usage_Cdh5_cell_level_data.csv.gz",
+      "role": "Only four programs; initial export occurs before subtype annotation cells and is not rewritten afterward.",
+      "format": "csv.gz",
+      "schema": {
+        "columns": [
+          "cell_id",
+          "UMAP1",
+          "UMAP2",
+          "P15_usage",
+          "P9_usage",
+          "P6_usage",
+          "P12_usage",
+          "Cdh5_expression"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            682,
+            692
+          ],
+          "cell": 8,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            769,
+            783
+          ],
+          "cell": 10,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": []
+    },
+    {
+      "artifact_id": "dominant_plot_data",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/IP_GV_global_dominant_P15_P9_P6_P12_cell_assignments.csv.gz",
+      "role": "Dominance across all30 programs, not celltype membership.",
+      "format": "csv.gz",
+      "schema": {
+        "columns": [
+          "cell_id",
+          "sample",
+          "UMAP1",
+          "UMAP2",
+          "dominant_program",
+          "dominant_program_label",
+          "dominant_usage",
+          "dominant_fraction",
+          "is_prioritized"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "dominant",
+          "lines": [
+            627,
+            646
+          ],
+          "cell": 8,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "dominant",
+          "lines": [
+            725,
+            745
+          ],
+          "cell": 10,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": []
+    },
+    {
+      "artifact_id": "workbook",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Interpretation/Summary/K30_dt2_0/IP_GV_K30_dt2_PerturbNMF_summary.xlsx",
+      "role": "Derived summary consumer. Defaults match historical CRT_notebook/rna_qc_guides; confirm any override or newer analysis.",
+      "format": "xlsx",
+      "schema": {
+        "columns": null
+      },
+      "source_evidence": [
+        {
+          "source_id": "workbook",
+          "lines": [
+            52,
+            76
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "workbook",
+          "lines": [
+            990,
+            1001
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "workbook",
+          "lines": [
+            1250,
+            1267
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": []
+    },
+    {
+      "artifact_id": "truncated_program_loadings",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Interpretation/Summary/K30_dt2_0/Program_loadings_long.tsv.gz",
+      "role": "Top300 genes per program by default. Insufficient as a substitute for complete H5MU loading matrix.",
+      "format": "tsv.gz",
+      "schema": {
+        "columns": [
+          "program_name",
+          "rank",
+          "gene",
+          "loading"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "workbook",
+          "lines": [
+            55,
+            56
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "workbook",
+          "lines": [
+            305,
+            334
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "workbook",
+          "lines": [
+            1312,
+            1317
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "evidence_namespace": "audit/programs.json",
+      "current_existence_verified": false,
+      "required_for": []
+    },
+    {
+      "artifact_id": "knockdown_target_gene_KD_all_reference_definitions",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/knockdown_estimation/target_gene_KD_all_reference_definitions.csv",
+      "role": "descriptive_target_gene_KD_QC_not_program_effect_uncertainty",
+      "schema": {
+        "see": "audit/statistics.json#/exports/knockdown"
+      },
+      "evidence_namespace": "audit/statistics.json",
+      "source_evidence_refs": [
+        "kd_schema",
+        "kd_equal_mouse"
+      ],
+      "current_existence_verified": false,
+      "required_for": [
+        "knockdown_QC_if_used"
+      ]
+    },
+    {
+      "artifact_id": "knockdown_target_gene_KD_NTC_target_excluded",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/knockdown_estimation/target_gene_KD_NTC_target_excluded.csv",
+      "role": "descriptive_target_gene_KD_QC_not_program_effect_uncertainty",
+      "schema": {
+        "see": "audit/statistics.json#/exports/knockdown"
+      },
+      "evidence_namespace": "audit/statistics.json",
+      "source_evidence_refs": [
+        "kd_schema",
+        "kd_equal_mouse"
+      ],
+      "current_existence_verified": false,
+      "required_for": [
+        "knockdown_QC_if_used"
+      ]
+    },
+    {
+      "artifact_id": "knockdown_target_gene_KD_NTC_only_sensitivity",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/knockdown_estimation/target_gene_KD_NTC_only_sensitivity.csv",
+      "role": "descriptive_target_gene_KD_QC_not_program_effect_uncertainty",
+      "schema": {
+        "see": "audit/statistics.json#/exports/knockdown"
+      },
+      "evidence_namespace": "audit/statistics.json",
+      "source_evidence_refs": [
+        "kd_schema",
+        "kd_equal_mouse"
+      ],
+      "current_existence_verified": false,
+      "required_for": [
+        "knockdown_QC_if_used"
+      ]
+    },
+    {
+      "artifact_id": "knockdown_target_gene_KD_NTC_target_excluded_equal_mouse_summary",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/knockdown_estimation/target_gene_KD_NTC_target_excluded_equal_mouse_summary.csv",
+      "role": "descriptive_target_gene_KD_QC_not_program_effect_uncertainty",
+      "schema": {
+        "see": "audit/statistics.json#/exports/knockdown"
+      },
+      "evidence_namespace": "audit/statistics.json",
+      "source_evidence_refs": [
+        "kd_schema",
+        "kd_equal_mouse"
+      ],
+      "current_existence_verified": false,
+      "required_for": [
+        "knockdown_QC_if_used"
+      ]
+    },
+    {
+      "artifact_id": "knockdown_KD_estimation_config",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/knockdown_estimation/KD_estimation_config.json",
+      "role": "descriptive_target_gene_KD_QC_not_program_effect_uncertainty",
+      "schema": {
+        "see": "audit/statistics.json#/exports/knockdown"
+      },
+      "evidence_namespace": "audit/statistics.json",
+      "source_evidence_refs": [
+        "kd_schema",
+        "kd_equal_mouse"
+      ],
+      "current_existence_verified": false,
+      "required_for": [
+        "knockdown_QC_if_used"
+      ]
+    },
+    {
+      "artifact_id": "kd_boxplot_IP_GFP_target_vs_NTC_control_per_gene",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/knockdown_estimation/IP_GFP_target_vs_NTC_control/IP_GFP_target_vs_NTC_control_per_gene.csv",
+      "role": "descriptive_target_gene_KD_QC_not_program_effect_uncertainty",
+      "schema": {
+        "see": "audit/statistics.json#/exports/kd_boxplot"
+      },
+      "evidence_namespace": "audit/statistics.json",
+      "source_evidence_refs": [
+        "box_schema_output",
+        "box_export"
+      ],
+      "current_existence_verified": false,
+      "required_for": [
+        "knockdown_QC_if_used"
+      ]
+    },
+    {
+      "artifact_id": "kd_boxplot_IP_GFP_NTC_control_random_draws",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/knockdown_estimation/IP_GFP_target_vs_NTC_control/IP_GFP_NTC_control_random_draws.csv",
+      "role": "descriptive_target_gene_KD_QC_not_program_effect_uncertainty",
+      "schema": {
+        "see": "audit/statistics.json#/exports/kd_boxplot"
+      },
+      "evidence_namespace": "audit/statistics.json",
+      "source_evidence_refs": [
+        "box_schema_output",
+        "box_export"
+      ],
+      "current_existence_verified": false,
+      "required_for": [
+        "knockdown_QC_if_used"
+      ]
+    },
+    {
+      "artifact_id": "kd_boxplot_IP_GFP_target_vs_NTC_control_plot_data",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/knockdown_estimation/IP_GFP_target_vs_NTC_control/IP_GFP_target_vs_NTC_control_plot_data.csv",
+      "role": "descriptive_target_gene_KD_QC_not_program_effect_uncertainty",
+      "schema": {
+        "see": "audit/statistics.json#/exports/kd_boxplot"
+      },
+      "evidence_namespace": "audit/statistics.json",
+      "source_evidence_refs": [
+        "box_schema_output",
+        "box_export"
+      ],
+      "current_existence_verified": false,
+      "required_for": [
+        "knockdown_QC_if_used"
+      ]
+    },
+    {
+      "artifact_id": "kd_boxplot_IP_GFP_target_vs_NTC_control_group_summary",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/knockdown_estimation/IP_GFP_target_vs_NTC_control/IP_GFP_target_vs_NTC_control_group_summary.csv",
+      "role": "descriptive_target_gene_KD_QC_not_program_effect_uncertainty",
+      "schema": {
+        "see": "audit/statistics.json#/exports/kd_boxplot"
+      },
+      "evidence_namespace": "audit/statistics.json",
+      "source_evidence_refs": [
+        "box_schema_output",
+        "box_export"
+      ],
+      "current_existence_verified": false,
+      "required_for": [
+        "knockdown_QC_if_used"
+      ]
+    },
+    {
+      "artifact_id": "kd_boxplot_IP_GFP_target_vs_NTC_control_config",
+      "sherlock_path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/CRT_notebook/knockdown_estimation/IP_GFP_target_vs_NTC_control/IP_GFP_target_vs_NTC_control_config.json",
+      "role": "descriptive_target_gene_KD_QC_not_program_effect_uncertainty",
+      "schema": {
+        "see": "audit/statistics.json#/exports/kd_boxplot"
+      },
+      "evidence_namespace": "audit/statistics.json",
+      "source_evidence_refs": [
+        "box_schema_output",
+        "box_export"
+      ],
+      "current_existence_verified": false,
+      "required_for": [
+        "knockdown_QC_if_used"
+      ]
+    }
+  ],
+  "preflight_expected": {
+    "cells": 4095,
+    "programs": 30,
+    "rna_genes": 16866,
+    "guide_features": 96,
+    "mice_counts": {
+      "IP_GFP": 2849,
+      "GV_GFP": 1246
+    },
+    "target_symbols": [
+      "Cdkn1a",
+      "Notch1",
+      "Acvrl1",
+      "Bmpr2",
+      "Cav1",
+      "Eif2ak4",
+      "Eng",
+      "Atp13a3",
+      "Gdf2",
+      "Kcnk3",
+      "Smad9",
+      "Kdr",
+      "Sox17",
+      "Tbx4",
+      "Smad4",
+      "Trp53"
+    ],
+    "control_target": "non-targeting"
+  },
+  "annotation_expected": {
+    "cell_id_column": "cell_id",
+    "label_column": "cell_annotation",
+    "cluster_column": "leiden",
+    "arterial_label": "Arterial endothelial cells",
+    "arterial_cluster": "7",
+    "arterial_cells": 94,
+    "provisional": true,
+    "ambiguous_index_policy": "Fail if exact cell_id header absent; inspect named-index export and explicitly record a reconciled mapping. Never guess the first column.",
+    "do_not_equate": [
+      "aCap / aerocyte capillary EC",
+      "Arterial endothelial cells"
+    ]
+  },
+  "evidence_policy": {
+    "historical_counts": "Recorded notebook outputs, not current file checks or power guarantees.",
+    "path_changes": "An explicit relocation mapping creates a new receipt; no broad glob fallback or newest-file selection.",
+    "counts_differ": "Stop affected data gate, identify the release, update provenance intentionally; never silently enforce historical counts by dropping rows.",
+    "notebook_hashes": "Hashes identify code/notebook objects, not biological data files."
+  },
+  "units": {
+    "physical_replicate": "individual mouse",
+    "mouse_ids": [
+      "IP_GFP",
+      "GV_GFP"
+    ],
+    "native_disease_conditions_inferred_from_mouse_id": false,
+    "normoxic_healthy_comparator": {
+      "source": "prior user instruction",
+      "notebook_verified": false,
+      "require_sample_sheet_before_assignment_to_these_mouse_ids": true
+    },
+    "observation_unit": "cell with complete guide assignment vector",
+    "target_label": "union of assigned guides for one mouse target; may co-occur with other targets",
+    "controls": {
+      "label": "non-targeting",
+      "guide_count": 30,
+      "not_a_17th_biological_target": true,
+      "NTC_assignment_implies_pure_control": false,
+      "NTC_only_definition": "at least one NTC guide and zero real-target guide assignments"
+    },
+    "biological_replicate_variance": "Not reliably identified as a population distribution with two mice; cell resampling is conditional sampling error."
+  },
+  "matrix_contract": {
+    "cell_key": "sample_id:original_10x_barcode",
+    "obs_alignment": "exact unique IDs in RNA, cNMF, canonical raw H5AD; join annotations by IDs, never position or unprefixed barcode alone",
+    "raw_expression": {
+      "file_id": "combined_cnmf_input",
+      "X": "raw RNA UMI counts; CSR float32 in archived output",
+      "layers_counts": "raw RNA counts",
+      "not_normalized_expression": true
+    },
+    "usage": {
+      "file_id": "selected_cnmf_h5mu",
+      "dataset": "mod/cNMF/X",
+      "axis_order": [
+        "cell",
+        "program"
+      ],
+      "program_ids": "cNMF.var_names in saved order; preserve exact labels",
+      "nonnegative_finite_required": true
+    },
+    "dictionary": {
+      "dataset": "cNMF.varm['loadings']",
+      "axis_order": [
+        "program",
+        "loading_gene"
+      ],
+      "gene_axis": "cNMF.uns['var_names']",
+      "program_axis": "cNMF.var_names",
+      "do_not_assume_rna_gene_order": true,
+      "full_matrix_required": true,
+      "not_acceptable_substitutes": [
+        "top300 Program_loadings_long.tsv.gz",
+        "four-program plotting CSV",
+        "dominant program labels"
+      ]
+    },
+    "guide_assignment": {
+      "canonical_key": "rna.obsm['guide_assignments']",
+      "final_alias": "cNMF.obsm['guide_assignment']",
+      "axis_order": [
+        "cell",
+        "guide"
+      ],
+      "guide_ids": "uns['guide_names']",
+      "guide_targets": "uns['guide_targets']",
+      "binary_required": true,
+      "target_union_recomputed_and_checked": true
+    },
+    "gene_identifiers": {
+      "symbol": "rna.var['symbol']",
+      "stable_id": "rna.var['gene_ids']",
+      "index_caution": "var_names may have make_unique suffixes; do not uppercase or strip suffixes to fabricate orthology"
+    }
+  },
+  "program_dictionaries": {
+    "source": {
+      "species": "human",
+      "K": 150,
+      "contexts": [
+        "T_rest",
+        "T_IL1b",
+        "T_oxLDL"
+      ],
+      "response_coordinates": 450,
+      "score": "log2(1 + positive gene_spectra_score weighted TPM), frozen producer definition"
+    },
+    "native": {
+      "species": "mouse",
+      "K": 30,
+      "density_threshold": 2.0,
+      "algorithm_replicates": 100,
+      "dictionary_fitted_jointly_across_mice": true,
+      "use_all_30_programs": true,
+      "archived_downstream_score": "floor cNMF usage at 1e-8 then row-normalize; external helper creates CLR outcomes",
+      "archived_effect_column": "beta_clr",
+      "exact_helper_transform_verified": false
+    },
+    "K150_and_K30_columns_identical": false,
+    "cross_species_mapping": "Map perturbed targets with a pinned orthology table; learn cross-domain response covariance from aligned target effects. Gene-set overlap can annotate programs but does not equate scores.",
+    "cNMF_refit_required_for_first_campaign": false,
+    "new_cell_projection_ready": false,
+    "new_cell_projection_gate": "Recover exact spectra/HVG/normalization/projection recipe and reproduce original-cell usage before projecting additional normoxic or other cells; full loadings alone do not define the historical projection.",
+    "transductive_representation": true
+  },
+  "native_score_for_new_campaign": {
+    "status": "DESIGN_REQUIRES_IMPLEMENTATION_AND_VALIDATION",
+    "recommended": "Explicit unstandardized natural-log CLR of the frozen 30-program usage, represented in an orthonormal 29-dimensional contrast basis.",
+    "formula": "u_pos=max(u,1e-8); p=u_pos/sum(u_pos); z=log(p)-mean(log(p)); s=Q.T @ z; Q.shape=(30,29), Q.T@Q=I, Q.T@ones(30)=0",
+    "epsilon": 1e-08,
+    "epsilon_scope": "raw usage entries before row normalization; pin exactly",
+    "basis_policy": "Use one deterministic Helmert basis in saved program order, export its matrix and SHA256; never fit arbitrary independent variances to all30 CLR coordinates.",
+    "is_claim_of_exact_archived_beta_units": false,
+    "historical_comparison": "Trace helper standardization/epsilon/residualization, or explicitly label this as a new score/estimator version. If old outcomes were rescaled per program, undo that scaling before this CLR basis or use its actual transformed constraint.",
+    "alternative_absolute_score": "Only if scientifically chosen, reconstruct a separate fixed non-compositional score from frozen loadings and explicit RNA normalization. Version and re-estimate it; never call beta_clr an absolute effect."
+  },
+  "effect_estimation": {
+    "status": "NOT_IMPLEMENTED_BY_THIS_HANDOFF",
+    "archived_CRT_tables_fit_ready": false,
+    "SE_from_beta_divided_by_CRT_p_or_signed_stouffer": "FORBIDDEN",
+    "SE_from_beta_divided_by_unspecified_statistic": "FORBIDDEN",
+    "why": "CRT tests calibration of associations; inspected exports have coefficients and p-values, not a sampling-SE/covariance contract.",
+    "per_mouse_estimation_required": true,
+    "full_multi_target_design_required": true,
+    "recommended_start": "Unshrunk adjusted multivariate regression with explicit target binary exposures, intercept and prespecified QC terms per mouse and eligible population. Mark absent/constant targets missing, retain varying co-target exposures and check estimability of each reported target contrast. This is a new estimand, not automatically historical union CRT.",
+    "additivity_assumption": "Default regression assumes additive constant target effects conditional on modeled co-targets and nuisance variables. Check supported interaction and guide-aggregation sensitivities; isolated causal effects are not established by this model alone.",
+    "archived_covariates": {
+      "linear": [
+        "pct_counts_mt",
+        "pct_counts_ribo"
+      ],
+      "log1p": [
+        "total_counts",
+        "n_genes_by_counts",
+        "n_assigned_guides",
+        "total_guide_umis"
+      ]
+    },
+    "nuisance_caution": "Guide burden/RNA QC may be affected by perturbation. Including them changes the adjusted estimand; compare prespecified nuisance variants and target-excluding co-guide burden, without choosing on held-out outcomes.",
+    "required_outputs": [
+      "unshrunk per-mouse coefficient",
+      "sampling SE",
+      "joint coefficient covariance or validated supported factors",
+      "complete target/program/cell axes",
+      "eligibility and missingness reason",
+      "estimator/config/source hashes"
+    ],
+    "uncertainty": "Joint within-mouse cell resampling or influence-function covariance over all targets and scores using shared resamples; propagate co-assignment/shared-cell dependence. This does not estimate between-animal biological variance.",
+    "cell_bootstrap_assumption": "Cells exchangeable within measured mouse and prespecified sampling strata after covariate specification; inspect library/batch clustering and change resampling units when needed.",
+    "covariance_types_not_interchangeable": [
+      "program-response biological covariance",
+      "sampling-error covariance",
+      "CRT null p-value distribution"
+    ],
+    "singular_sampling_covariance": "CLR29 removes the structural sum constraint only. Scarce strata may have additional constant directions or limited residual/bootstrap rank. Record estimability and PSD/rank explicitly; singular sampling covariance need not make the integrated biological likelihood invalid. Extend the backend or document and sensitivity-check an approximation instead of silently adding jitter.",
+    "no_significance_or_KD_selection": true,
+    "zero_is_not_missing": true,
+    "eligibility_policy": {
+      "minimum_exposed_cells": 10,
+      "minimum_unexposed_cells": 10,
+      "status": "PROPOSED_EXPLORATORY_FLOOR_REQUIRES_SIMULATION_AND_DESIGN_CHECKS",
+      "applied_per": [
+        "target",
+        "mouse",
+        "population"
+      ],
+      "additional_checks": [
+        "estimability of each reported target contrast",
+        "propensity/exposure overlap",
+        "effective sample size",
+        "finite covariance",
+        "simulation or calibration for scarce strata"
+      ],
+      "constant_column_policy": "Absent/constant target columns are explicitly marked missing and omitted from the local design; retain all varying co-target covariates. Do not force coefficient identification by arbitrarily dropping collinear active-target terms.",
+      "not_power_guarantee": true
+    },
+    "mouse_combination": {
+      "preserve_separate_results": true,
+      "small_backend_option": "For responses eligible in both mice, an explicit equal-mouse average estimates the finite average of these two measured mice; propagate the full joint sampling covariance. Never substitute cell-weighted pooling or claim population biological SE.",
+      "preferred_extension_for_replication": "Repeated-observation likelihood with a shared native response and explicit mouse deviations/covariance; this requires backend work and sensitivity to the mouse-variance prior.",
+      "do_not_silently_append_two_mice_as_two_disease_conditions": true
+    }
+  },
+  "population_scopes": [
+    {
+      "id": "all_screened",
+      "definition": "all4095 archived guide-positive RNA-QC cells",
+      "purpose": "historical reproduction and technical/native transfer feasibility",
+      "arterial_claim_allowed": false
+    },
+    {
+      "id": "blood_endothelial",
+      "definition": "review annotation key; primary retain high-confidence blood endothelial clusters; review4/6 separately; exclude5/10 mixed clusters; handle9 lymphatic separately",
+      "purpose": "broader native response sensitivity",
+      "arterial_claim_allowed": false
+    },
+    {
+      "id": "arterial_conditional",
+      "definition": "reviewed cluster7 exact label Arterial endothelial cells",
+      "historical_cells": 94,
+      "purpose": "conditional within-observed-subtype response only when coverage/design pass",
+      "postperturbation_selection_warning": "Cluster labels were inferred from perturbed expression. Conditioning can select on a treatment outcome; do not interpret as the total effect in cells that were arterial before perturbation.",
+      "if_ineligible": "Mark missing and report; any hierarchical borrowing must be explicit, validated and labeled model-dependent. Broad EC effects are not replacement arterial measurements."
+    }
+  ],
+  "knockdown_QC": {
+    "separate_from_program_response": true,
+    "Gdf2_historical_feature_absent": true,
+    "bug": "Missing feature becomes zero counts; pseudocount may create finite zero log2FC; finite-only equal-mouse averaging can retain it.",
+    "required_checks": [
+      "target_gene_found == true",
+      "valid eligible target and reference cells",
+      "positive meaningful reference expression",
+      "status field accepted"
+    ],
+    "missing_feature_policy": "KD missing, not zero; do not drop valid program effects for that target",
+    "no_rescaling_beta_by_KD_without_model": true
+  },
+  "orthology_contract": {
+    "file_required": "orthology.tsv",
+    "columns": [
+      "mouse_gene_id",
+      "mouse_symbol",
+      "human_gene_id",
+      "human_symbol",
+      "relationship",
+      "release",
+      "source_url",
+      "include",
+      "exclusion_reason"
+    ],
+    "default_relationship": "audited one-to-one",
+    "ambiguous_mapping": "explicitly exclude or model; no averaging/deduplicating without a declared rule",
+    "note": "Trp53 is a concrete symbol-renaming example; verify stable orthology rather than uppercasing symbols."
+  },
+  "known_blockers": [
+    "current native file existence and identity",
+    "animal sample-sheet/condition metadata",
+    "actual historical producer version and dirty edits",
+    "reviewed subtype labels and coverage",
+    "fixed score and unshrunk estimator implementation",
+    "native sampling covariance and compatible fitter representation",
+    "pinned target orthology",
+    "native transfer validation",
+    "source posterior convergence/validation"
+  ],
+  "functional_endpoint_or_drug_claim_ready": false,
+  "historical_cache_policy": "Baseline and edited CRT notebooks write the same CRT_notebook paths and reuse files by existence, without comprehensive content fingerprints. Confirm config and file provenance; use a new fingerprinted campaign output directory."
+}

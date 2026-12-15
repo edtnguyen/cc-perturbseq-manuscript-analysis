@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0.0",
+  "campaign_id": "telohaec_k150_native_ip_gv_k30",
+  "created_date": "2026-12-15",
+  "source_commit": "e115c2d19eca6c96ced81ffd17b10ea1adef4b23",
+  "status": "HANDOFF_COMPLETE_EXECUTION_PENDING",
+  "automatic_job_submission_enabled": false,
+  "stages": [
+    {
+      "id": "S00_environment",
+      "depends_on": [],
+      "status": "READY_FOR_CODEX_ON_SHERLOCK",
+      "purpose": "Establish source, compute policy and input identity.",
+      "actions": [
+        "Read /etc/agents/AGENTS.md and /etc/agents/policy.md if present; obey actual local policy and record path/hash. No policy contents were fetched in this audit.",
+        "Use a separate worktree for the handoff branch; preserve dirty user work and source data. Never execute notebook setup/repair scripts blindly.",
+        "Locate the prior fitter artifact or installed project; verify package ZIP SHA256 and pin actual code tree/environment. Capture relevant package versions, BLAS, Python, git HEAD, dirty diff and source hashes for programDE/PerturbNMF/sk_cNMF/R sceptre.",
+        "Choose actual Slurm account/partition from local configuration. Keep count/array processing, hashing large files, inference and tests requiring compute on an allocation. Use scheduler dependencies and record job IDs; do not duplicate pending jobs or retry failed jobs without diagnosis."
+      ],
+      "outputs": [
+        "environment_receipt.json",
+        "local_policy_receipt.json",
+        "input_paths.local.json"
+      ],
+      "exit_gates": [
+        "allocated_compute_environment_known",
+        "basic_native_reader_environment_known"
+      ],
+      "executed_in_this_audit": false
+    },
+    {
+      "id": "S01_native_inventory",
+      "depends_on": [
+        "S00_environment"
+      ],
+      "status": "SCRIPT_IMPLEMENTED_NOT_RUN_ON_BIOLOGICAL_FILES",
+      "purpose": "Verify the exact native objects and coverage.",
+      "actions": [
+        "Run scripts/preflight_native.py with native_data_contract.json into a new output directory on a compute node.",
+        "Hash final H5MU, canonical raw H5AD, annotation tables and actual producer sources; freeze row/column/dictionary hashes. Optional --full-hash can be used after inventory has confirmed intended files.",
+        "Review mouse_target_subtype_coverage.tsv, NTC-only support, co-exposures and any mismatch with historical4095/2849/1246/94 counts.",
+        "Get verified sample metadata for oxygen/animal context; sample labels IP_GFP/GV_GFP alone do not encode it."
+      ],
+      "outputs": [
+        "preflight/receipt.json",
+        "preflight/mouse_target_subtype_coverage.tsv",
+        "sample_sheet.tsv"
+      ],
+      "exit_gates": [
+        "matrix_identity_and_axes_valid",
+        "annotation_join_valid_if_subtype_requested",
+        "per_scope_coverage_reviewed"
+      ],
+      "executed_in_this_audit": false
+    },
+    {
+      "id": "S02_freeze_definition",
+      "depends_on": [
+        "S01_native_inventory"
+      ],
+      "status": "PENDING",
+      "purpose": "Freeze source/native response definitions before fitting.",
+      "actions": [
+        "Keep published TeloHAEC K150 and archived native K30 as different fixed dictionaries. Preserve full loadings with their saved gene order.",
+        "Trace actual prepare_crt_inputs/run_all_genes_union_crt source and dirty edits to document historical transforms. If unavailable, explicitly implement/version the new natural-log CLR29 score in the contract; do not claim historical coefficient equivalence.",
+        "Review provisional annotations and mixed clusters; retain arterial cluster7 separately from aCap cluster0. Freeze inclusion masks and account for labels being inferred after perturbation.",
+        "Build pinned one-to-one orthology and source-target joins; resolve duplicate RNA symbols using stable IDs; document excluded ambiguous targets.",
+        "Confirm no need to regenerate cNMF. Regeneration is a separate campaign requiring missing preparation/Slurm scripts, normalization, feature sets, seeds, code hashes and environment.",
+        "For any new normoxic or other cells, recover the original spectra, feature selection, normalization and projection recipe and reproduce original-cell usages before projection. The current frozen usages only cover existing cells."
+      ],
+      "outputs": [
+        "score_definition.json",
+        "native_clr_basis.npy",
+        "program_dictionary_manifest.json",
+        "population_masks.npz",
+        "orthology.tsv"
+      ],
+      "exit_gates": [
+        "score_units_explicit",
+        "basis_verified",
+        "orthology_join_reviewed",
+        "population_scope_frozen"
+      ],
+      "executed_in_this_audit": false
+    },
+    {
+      "id": "S03_native_effects",
+      "depends_on": [
+        "S02_freeze_definition"
+      ],
+      "status": "IMPLEMENTATION_REQUIRED",
+      "purpose": "Estimate usable native effects and their uncertainty.",
+      "actions": [
+        "Implement/validate unshrunk per-mouse adjusted multivariate regression or a justified alternative with full co-target assignments; record its exact estimand.",
+        "Run all-screened replication first; run arterial and reviewed endothelial scopes only after count, contrast-estimability and overlap eligibility. Omit absent/constant targets locally with explicit missingness; retain varying co-targets. Keep invalid target/mouse responses missing with reasons.",
+        "Treat additive constant effects as a modeling assumption; test supported interaction and guide-aggregation sensitivities without interpreting regression as an isolated causal effect.",
+        "Estimate joint sampling covariance with shared within-mouse resamples or an audited influence function; never use CRT p-values/signed Stouffer z to reconstruct SE.",
+        "Freeze exploratory support thresholds before validation, assess nuisance/covariate choices and scarce-stratum simulation, and retain weak/nonsignificant results.",
+        "Keep KD as independent QC; require feature-found and valid reference. Gdf2 missing KD is not a zero effect and is not an automatic exclusion of program responses.",
+        "Export each mouse separately; explicitly define finite equal-mouse averaging or an extended replicate model. Keep sensitivity to mouse heterogeneity."
+      ],
+      "outputs": [
+        "native_effects.tsv",
+        "native_sampling_covariance.npz",
+        "native_covariance_axes.json",
+        "native_effect_manifest.json",
+        "native_eligibility.tsv",
+        "knockdown_qc.tsv"
+      ],
+      "exit_gates": [
+        "unshrunk_effects_with_valid_SE",
+        "joint_covariance_valid",
+        "eligibility_recorded",
+        "estimand_reviewed"
+      ],
+      "executed_in_this_audit": false
+    },
+    {
+      "id": "S04_native_adapter",
+      "depends_on": [
+        "S03_native_effects"
+      ],
+      "status": "IMPLEMENTATION_REQUIRED",
+      "purpose": "Connect native likelihood without changing its uncertainty silently.",
+      "actions": [
+        "Implement a distinct native importer; the current prepare CLI is TeloHAEC-only.",
+        "Choose an explicit finite-two-mouse aggregate or implement shared native latent response with repeated observations; do not treat mouse IDs as disease conditions.",
+        "Check whether native covariance is representable by current fixed-design/target-scale B/U factors. If not, extend the backend and verify against dense tiny likelihood/gradient/posterior references.",
+        "Preserve proper CLR constraint basis; calibrate native coordinate priors from training-only effect/noise scales. Source prior SD0.02 and residual mean1e-4 are not universal.",
+        "Build memory-mapped arrays, ordered orthology/program axes and immutable signatures; no missing-to-zero conversion, significance selection, or SE/factor diagonal double counting."
+      ],
+      "outputs": [
+        "native_adapter_code_and_tests",
+        "joint_response_dataset",
+        "model_config.json",
+        "adapter_equivalence_report.json"
+      ],
+      "exit_gates": [
+        "fitter_identity_known",
+        "native_adapter_numerically_verified",
+        "measurement_covariance_contract_met",
+        "mouse_handling_explicit"
+      ],
+      "executed_in_this_audit": false
+    },
+    {
+      "id": "S05_source_qualification",
+      "depends_on": [
+        "S00_environment"
+      ],
+      "status": "READY_AFTER_INPUT_RESTORATION",
+      "purpose": "Complete source fitting independently while native inputs are prepared.",
+      "actions": [
+        "Restore/download verified TeloHAEC files and prepare source-only memory maps using prior package. Preserve the exact release hashes.",
+        "Use reproducible condition-block holdouts; compare F2,F4,F8 and shared/private covariance. Keep representation fixed and label transductive evaluation.",
+        "Use four independent chains per candidate. Start with1000 warmup and1000 retained draws, then extend only to resolve actual diagnostics. Budget is not a guarantee.",
+        "Evaluate priors and error-model sensitivity; compare zero and other-condition mean baselines. Select hyperparameters on validation splits and reserve a fresh assessment split.",
+        "Do not reuse the Dec7 short chains as a validated source prior; they failed Rhat/ESS and their held-out point prediction was worse than zero."
+      ],
+      "outputs": [
+        "source_validation_splits.json",
+        "source_chain_archives",
+        "source_diagnostics.json",
+        "source_benchmark_scores.json"
+      ],
+      "exit_gates": [
+        "fitter_identity_known",
+        "posterior_diagnostics_pass",
+        "predictive_baselines_and_coverage_reported"
+      ],
+      "executed_in_this_audit": false
+    },
+    {
+      "id": "S06_transfer_validation",
+      "depends_on": [
+        "S04_native_adapter",
+        "S05_source_qualification"
+      ],
+      "status": "BLOCKED_UPSTREAM",
+      "purpose": "Assess out-of-target native transfer with only the measured panel.",
+      "actions": [
+        "Retain source effects for held-out targets, but hold out each native target across BOTH mice and ALL native programs/replicates together. Match the intended prediction task.",
+        "Use leave-one-target-out outer evaluation (at most16 eligible genes) or predeclared target folds; no random cell split as a substitute for gene transfer. Tune only on training targets with an inner split or prespecified priors.",
+        "Start native transfer with strong shrinkage and low rank (e.g.F2/F4); do not train a new transformer on16 native anchor genes.",
+        "Report zero-effect, training-only mean and simple regularized source-to-native regression baselines, measurement-aware RMSE/MAE/log score/coverage and per-target errors.",
+        "Report paired mouse consistency and optional leave-one-mouse-out sensitivity separately from target generalization; two mice do not support a robust animal-population performance claim.",
+        "State frozen dictionary/subtypes are transductive and that cross-target sampling correlations/shared cells must be handled in holdout likelihood and prediction. Do not double-use target labels through first-stage tuning.",
+        "Implement correlated observed-coefficient predictive scoring and verify mean/covariance against a tiny dense Gaussian reference. Existing conditional_moments/sample_effects return latent responses; adding total held-out SE squared is not the correlated predictive distribution. Give baselines equivalent measurement-noise treatment and distinguish latent response from shared-noise prediction and independent remeasurement."
+      ],
+      "outputs": [
+        "native_target_folds.json",
+        "transfer_validation.json",
+        "transfer_predictions_heldout.tsv",
+        "mouse_sensitivity.json",
+        "observed_predictive_equivalence_report.json"
+      ],
+      "exit_gates": [
+        "correlated_observed_predictive_implementation_verified",
+        "native_posterior_diagnostics_pass",
+        "heldout_results_reported",
+        "transfer_use_justified_for_scope"
+      ],
+      "executed_in_this_audit": false
+    },
+    {
+      "id": "S07_full_response_fit",
+      "depends_on": [
+        "S06_transfer_validation"
+      ],
+      "status": "BLOCKED_UPSTREAM",
+      "purpose": "Fit final response model for validated populations.",
+      "actions": [
+        "Freeze the selected score, covariance, rank and priors before final all-observed refit.",
+        "Fit four independently seeded chains with checkpoints and Slurm dependencies; inspect invariant covariance and actual scientific response summaries, not only rotationally nonidentified loading coordinates.",
+        "Generate uncertainty-aware native predictions for source-measured candidates in mapped orthology; flag extrapolation and absent source effects. A wholly unobserved target is not learned by a feature encoder in this model.",
+        "Keep arterial predictions explicitly conditional and unsupported/borrowed cases flagged; report other populations separately."
+      ],
+      "outputs": [
+        "final_response_chains",
+        "final_diagnostics.json",
+        "native_response_predictions.tsv",
+        "prediction_manifest.json"
+      ],
+      "exit_gates": [
+        "final_diagnostics_pass",
+        "scope_and_extrapolation_labels_complete"
+      ],
+      "executed_in_this_audit": false
+    },
+    {
+      "id": "S08_functional_and_acquisition",
+      "depends_on": [
+        "S07_full_response_fit"
+      ],
+      "status": "SEPARATE_UNIMPLEMENTED_MODEL_BRANCH",
+      "purpose": "Complete wider endpoint and acquisition campaign only when its data/model exist.",
+      "actions": [
+        "Inventory measured functional endpoint data, intervention units, uncertainty and linkage required by authoritative v4 before inferring program functional roles.",
+        "Port and validate native sign blocks, endpoint/genetic likelihoods and candidate acquisition separately; pahscalable0.1 explicitly rejects endpoints/genetics.",
+        "Do not interpret RNA rescue, program association, KD or disease similarity as causal functional benefit.",
+        "Create any150+100-gene selection only with the approved objective/constraints and validated acquisition implementation; response fit alone is not a validated drug ranking."
+      ],
+      "outputs": [
+        "endpoint_contract.json",
+        "validated_full_model_extension",
+        "candidate_acquisition_report.json"
+      ],
+      "exit_gates": [
+        "endpoint_identification_requirements_met",
+        "full_model_extension_verified",
+        "acquisition_objective_explicit"
+      ],
+      "executed_in_this_audit": false
+    }
+  ],
+  "parallelizable_after_S00": [
+    [
+      "S01_native_inventory",
+      "S05_source_qualification"
+    ]
+  ],
+  "scope_specific_gate_policy": {
+    "all_screened": "Native core input checks can proceed without subtype annotations or restored fitter.",
+    "arterial_conditional": "Requires exact annotation join, reviewed cluster7, target/mouse eligibility and valid score covariance.",
+    "fitter_identity": "Required for source fitting and native adapter work; not a prerequisite for reading native input metadata."
+  },
+  "initial_resource_estimates_not_benchmarks": {
+    "native_metadata_preflight": {
+      "cpus": 1,
+      "memory_GB": 4,
+      "walltime": "00:30:00"
+    },
+    "native_effect_estimation": {
+      "cpus": 4,
+      "memory_GB": 8,
+      "walltime": "04:00:00",
+      "pilot_required": true
+    },
+    "source_chain": {
+      "cpus": 1,
+      "memory_GB": 4,
+      "walltime": "24:00:00",
+      "array": "0-3",
+      "BLAS_threads": 1
+    },
+    "native_joint_extended_fit": {
+      "pilot_required": true,
+      "resource_request": null,
+      "why": "Error-factor rank and actual covariance implementation determine cost."
+    },
+    "GPU_required_by_existing_fitter": false,
+    "no_resources_measured_on_sherlock_in_this_audit": true
+  },
+  "diagnostic_starting_requirements": {
+    "independent_chains": 4,
+    "maximum_rank_normalized_split_Rhat_exclusive": 1.01,
+    "minimum_bulk_ESS": 400,
+    "minimum_tail_ESS": 400,
+    "sampling_divergences": 0,
+    "nonfinite_sampling_transitions": 0,
+    "monitor": [
+      "covariance invariants",
+      "residual variances",
+      "log density",
+      "native responses",
+      "final decision quantities"
+    ],
+    "these_are_screening_rules_not_proof": true,
+    "predictive_gate": "Report point/predictive scores versus baselines and calibration; diagnose transfer failure instead of declaring success because jobs finished."
+  },
+  "receipts_required": [
+    "source/input/code/config hashes",
+    "Slurm job IDs and dependencies",
+    "exit status",
+    "environment and working directory",
+    "random seeds",
+    "resume signature",
+    "outputs and diagnostic state"
+  ],
+  "do_not": [
+    "execute old setup/patch scripts as production bootstrap",
+    "silently refit cNMF",
+    "reuse failed short chains as a validated prior",
+    "convert CRT p-values to Gaussian SE",
+    "use K150 for native because source K150 was selected",
+    "treat 100cNMF restarts as100mice",
+    "treat aCap as arterial EC",
+    "replace missing effects with zero",
+    "drop weak/NS program effects",
+    "claim phenotype/causal drug benefit from response prediction alone"
+  ]
+}

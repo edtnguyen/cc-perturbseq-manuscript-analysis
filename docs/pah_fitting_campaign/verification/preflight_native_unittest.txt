@@ -1,0 +1,25 @@
+test_CSC_usage_and_CSR_assignments (test_preflight_native.NativePreflightTests.test_CSC_usage_and_CSR_assignments) ... ok
+test_aCap_cannot_replace_arterial_label (test_preflight_native.NativePreflightTests.test_aCap_cannot_replace_arterial_label) ... ok
+test_ambiguous_loadings_axis_is_not_guessed (test_preflight_native.NativePreflightTests.test_ambiguous_loadings_axis_is_not_guessed) ... ok
+test_annotation_header_not_auto_repaired (test_preflight_native.NativePreflightTests.test_annotation_header_not_auto_repaired) ... ok
+test_bounded_matrix_read (test_preflight_native.NativePreflightTests.test_bounded_matrix_read) ... ok
+test_cell_order_mismatch_is_not_silently_reordered (test_preflight_native.NativePreflightTests.test_cell_order_mismatch_is_not_silently_reordered) ... ok
+test_duplicate_annotation_ID_fails (test_preflight_native.NativePreflightTests.test_duplicate_annotation_ID_fails) ... ok
+test_gene_ID_metadata_required (test_preflight_native.NativePreflightTests.test_gene_ID_metadata_required) ... ok
+test_historical_arterial_count_mismatch (test_preflight_native.NativePreflightTests.test_historical_arterial_count_mismatch) ... ok
+test_historical_counts_mismatch_fails_without_rewriting (test_preflight_native.NativePreflightTests.test_historical_counts_mismatch_fails_without_rewriting) ... ok
+test_loadings_axis_exact_symbol_resolution (test_preflight_native.NativePreflightTests.test_loadings_axis_exact_symbol_resolution) ... ok
+test_missing_annotation_blocks_only_arterial_gate (test_preflight_native.NativePreflightTests.test_missing_annotation_blocks_only_arterial_gate) ... ok
+test_missing_core_is_receipted (test_preflight_native.NativePreflightTests.test_missing_core_is_receipted) ... ok
+test_nonbinary_assignment_is_not_coerced (test_preflight_native.NativePreflightTests.test_nonbinary_assignment_is_not_coerced) ... ok
+test_nonfinite_covariate_rejected (test_preflight_native.NativePreflightTests.test_nonfinite_covariate_rejected) ... ok
+test_output_overwrite_is_refused (test_preflight_native.NativePreflightTests.test_output_overwrite_is_refused) ... ok
+test_required_covariate_missing (test_preflight_native.NativePreflightTests.test_required_covariate_missing) ... ok
+test_selected_covariate_difference_is_reported_raw_authoritative (test_preflight_native.NativePreflightTests.test_selected_covariate_difference_is_reported_raw_authoritative) ... ok
+test_success_and_high_moi_coverage_without_RNA_reads (test_preflight_native.NativePreflightTests.test_success_and_high_moi_coverage_without_RNA_reads) ... ok
+test_target_symbols_not_case_coerced (test_preflight_native.NativePreflightTests.test_target_symbols_not_case_coerced) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.531s
+
+OK

@@ -1,0 +1,1088 @@
+{
+  "schema_version": "pah_native_program_audit.v1",
+  "created_date": "2026-12-15",
+  "repository": {
+    "full_name": "edtnguyen/cc-perturbseq-manuscript-analysis",
+    "source_branch": "curation/figure-reproduction-v1",
+    "pinned_commit": "e115c2d19eca6c96ced81ffd17b10ea1adef4b23"
+  },
+  "scope": "Native cNMF program dictionary, presentation-derived subtype annotations, and guide multiplicity. Root integrates preprocessing/statistics/campaign.",
+  "evidence_policy": {
+    "source_code": "A path/schema/operation defined by audited code; not proof that a current cluster artifact exists.",
+    "historical_notebook_output": "Saved output retained in the pinned notebook text export; not rerun in this audit.",
+    "current_sherlock_access": false,
+    "notebook_execution_performed": false,
+    "original_full_fidelity_notebooks": "Git LFS objects; notebook text mirrors are the read source.",
+    "local_copy_note": "apply_patch working copies may include one added trailing newline; use pinned GitHub blob SHA for original content provenance."
+  },
+  "sources": {
+    "dominant": {
+      "path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/umap_IP_GV_prioritized_programs.ipynb.md",
+      "git_blob_sha": "3a2ad5e211f161029518a7983537f8c21f4b2e7d",
+      "original_notebook_sha256_from_export": "251af35da625e88c1687ec23c1d139a0ee81c796665ea392efebe63a16414cdd",
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/umap_IP_GV_prioritized_programs.ipynb.md"
+    },
+    "continuous": {
+      "path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/umap_IP_GV_prioritized_programs_continuous_usage_CDH5.ipynb.md",
+      "git_blob_sha": "aed33e45fd1bb7564e71c512a5fe151939f76667",
+      "original_notebook_sha256_from_export": "e87dec9e1b273c58a117f09a4fa8220f038f069407b7dbc83af6f5dceb4bd051",
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/umap_IP_GV_prioritized_programs_continuous_usage_CDH5.ipynb.md"
+    },
+    "guide_histogram": {
+      "path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GFP_assigned_guides_per_cell_histogram.ipynb.md",
+      "git_blob_sha": "da9642d9e528c04ef2c6d6327ca8dd667db5bf49",
+      "original_notebook_sha256_from_export": "f8950f39b2009b18eab3762bd3806d79168587e449db6d7c66f869af968f75ee",
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GFP_assigned_guides_per_cell_histogram.ipynb.md"
+    },
+    "workbook": {
+      "path": "recovery/raw_downloads/IP_GV_K30_dt2_workbook_bundle/build_ip_gv_k30_dt2_workbook.py",
+      "git_blob_sha": "ce68f05148dcf025b03c846d011553a3e21fe6ad",
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/raw_downloads/IP_GV_K30_dt2_workbook_bundle/build_ip_gv_k30_dt2_workbook.py"
+    },
+    "stage2_environment": {
+      "path": "recovery/raw_downloads/IP_GV_PerturbNMF_stage2_before_K_selection/setup_ip_gv_perturbnmf_stage2_env_mamba.sh",
+      "git_blob_sha": "e87d493224678857a68367a88e84ad6638196846",
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/raw_downloads/IP_GV_PerturbNMF_stage2_before_K_selection/setup_ip_gv_perturbnmf_stage2_env_mamba.sh"
+    }
+  },
+  "native_dictionary": {
+    "run_name": "IP_GV_skcnmf_K30_dt2_0_n100",
+    "k": 30,
+    "density_threshold": 2,
+    "n100_in_run_name": true,
+    "fitted_on_population": "Combined guide-positive IP_GFP and GV_GFP analysis object, without cell-type filtering; see preprocessing fragment for producer details.",
+    "source_evidence": [
+      {
+        "source_id": "dominant",
+        "lines": [
+          121,
+          145
+        ],
+        "cell": 4,
+        "evidence_kind": "source_code"
+      },
+      {
+        "source_id": "dominant",
+        "lines": [
+          665,
+          680
+        ],
+        "cell": 8,
+        "evidence_kind": "historical_notebook_output"
+      }
+    ],
+    "h5mu": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Inference/adata/cNMF_30_2_0.h5mu",
+    "prepared_h5ad": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/input/IP_GFP_GV_GFP_guide_positive_PerturbNMF_input.h5ad",
+    "modalities": {
+      "rna": {
+        "historical_shape": [
+          4095,
+          16866
+        ],
+        "count_layer": "counts",
+        "gene_id_fields": [
+          "var_names",
+          "gene_ids",
+          "symbol"
+        ],
+        "guide_assignment_keys": [
+          "guide_assignment",
+          "guide_assignments"
+        ],
+        "other_guide_keys": [
+          "guide_counts",
+          "assigned_guide_counts",
+          "target_assignments",
+          "target_assigned_guide_counts"
+        ],
+        "uns_keys": [
+          "guide_names",
+          "guide_targets",
+          "target_names",
+          "perturbnmf_preparation"
+        ]
+      },
+      "cNMF": {
+        "historical_shape": [
+          4095,
+          30
+        ],
+        "usage_location": "X",
+        "historical_program_names": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30"
+        ],
+        "guide_assignment_location": "obsm/guide_assignment",
+        "guide_metadata": [
+          "uns/guide_names",
+          "uns/guide_targets"
+        ],
+        "program_gene_loading_location": "varm/loadings",
+        "program_gene_axis_location": "uns/var_names",
+        "umap_location": "obsm/X_umap",
+        "pca_location": "obsm/X_pca"
+      }
+    },
+    "row_alignment": "cNMF.obs_names and rna.obs_names must be unique, identical, and in identical order or explicitly reindexed with a verified bijection before operations. No barcode-only join across mice.",
+    "row_alignment_evidence": [
+      {
+        "source_id": "dominant",
+        "lines": [
+          540,
+          555
+        ],
+        "cell": 8,
+        "evidence_kind": "source_code"
+      }
+    ],
+    "full_loading_contract": {
+      "matrix": "cNMF.varm['loadings']",
+      "axes": [
+        "cNMF.var_names",
+        "cNMF.uns['var_names']"
+      ],
+      "shape": "(K, len(cNMF.uns['var_names']))",
+      "warning": "Do not infer loading-gene order from rna.var_names; the workbook explicitly uses the independent uns gene axis. The precise loading normalization and projection recipe are not established by this consumer.",
+      "gene_labels": "Workbook maps source gene identifiers to RNA symbol annotations for display; retain original identifiers for analysis.",
+      "source_evidence": [
+        {
+          "source_id": "workbook",
+          "lines": [
+            245,
+            334
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        }
+      ]
+    },
+    "usage_scale": {
+      "plotting": "Plots read cNMF.X directly; continuous plot clips negligible negatives to zero, but does not row-normalize usages.",
+      "plotting_not_a_fitting_transform": true,
+      "plot_clipping": "99th-percentile color clipping affects figures, not exported values.",
+      "native_crt_transform": "See statistics fragment for separate row normalization, clipping, and CLR transform; do not equate cNMF.X plotting values, normalized proportions, CLR coefficients, and TeloHAEC weighted-expression scores.",
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            182,
+            188
+          ],
+          "cell": 4,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            628,
+            643
+          ],
+          "cell": 8,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            669,
+            692
+          ],
+          "cell": 8,
+          "evidence_kind": "source_code"
+        }
+      ]
+    },
+    "unresolved_producer": "Pinned pilot/stage2 submission wrappers reference missing helper scripts; see preprocessing fragment. Recover helper scripts, full configuration, software commits, and actual artifact hashes on Sherlock before regeneration or projection to new cells.",
+    "keep_program_basis": "Keep the existing complete K30 dictionary for the native-data first fit. K150 is the separate TeloHAEC basis. P1..P30 do not map by index to P1..P150; do not pad or truncate to make them equal.",
+    "producer_environment_evidence": {
+      "source_kind": "setup_script_not_historical_execution_log",
+      "stage2_environment": "/oak/stanford/groups/engreitz/Users/tri/envs/perturbnmf_stage2_20260620",
+      "perturbnmf_checkout": "/oak/stanford/groups/engreitz/Users/tri/Tools/PerturbNMF",
+      "sk_cnmf_checkout": "/oak/stanford/groups/engreitz/Users/tri/Tools/sk_cNMF_perturbnmf",
+      "sk_cnmf_install": "pip install --no-deps -e local_checkout",
+      "mutates_local_code": true,
+      "local_patches": [
+        "explained_variance.py CPU cNMF import",
+        "Utilities.py optional torch_cnmf import",
+        "enrichment_motif.py optional tangermeme imports",
+        "association_perturbation.py dense/sparse array compatibility"
+      ],
+      "source_commit_pinned": false,
+      "required_recovery": [
+        "git HEAD",
+        "git status",
+        "dirty diff and exact source/function hashes",
+        "environment package export",
+        "full preparation/cNMF parameters including HVGs, normalization and spectra type",
+        "artifact checksums"
+      ],
+      "do_not_run_setup_for_inspection": true,
+      "source_evidence": [
+        {
+          "source_id": "stage2_environment",
+          "lines": [
+            5,
+            29
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "stage2_environment",
+          "lines": [
+            104,
+            199
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        }
+      ]
+    },
+    "gated_existing_dictionary_use": {
+      "allowed_after_preflight": "Analyze existing frozen cNMF.X for exact same cells and dictionary if artifact identity, axes, usage transform and finite-effect uncertainty are verified.",
+      "not_established": "Projection of new cells or recovery of original NMF training from only truncated top-gene workbook.",
+      "gate_for_new_projection": "Recover original spectra/preprocessing/HVG recipe and verify reconstruction/projection on original cells before applying to healthy normoxic or other new cells.",
+      "current_source_limit": "No specific HVG count, RNA scaling choice, or gene_spectra type for this exact native training run is recoverable from the focal producer notebooks/submitters inspected. Do not transfer TeloHAEC settings or another experiment's generic projection script."
+    }
+  },
+  "plotting_program_subset": {
+    "selected": [
+      {
+        "program": "15",
+        "label": "endothelial homeostasis / angiogenesis",
+        "historical_dominant_cells": 35
+      },
+      {
+        "program": "9",
+        "label": "vascular migration / BMP–TGFβ / angiogenesis",
+        "historical_dominant_cells": 55
+      },
+      {
+        "program": "6",
+        "label": "inflammatory adhesion / ECM",
+        "historical_dominant_cells": 213
+      },
+      {
+        "program": "12",
+        "label": "sGC–cGMP / contractile remodeling",
+        "historical_dominant_cells": 74
+      }
+    ],
+    "labeling_method": "Manually assigned presentation labels; selection is a display subset, not a four-dimensional fitting dictionary.",
+    "dominant_assignment": "argmax over all 30 usages; no minimum usage threshold by default",
+    "historical_selected_cells": 377,
+    "historical_other_cells": 3718,
+    "do_not_use_as_subtype": "Dominance for one of these programs and Cdh5 positivity are not the saved arterial EC annotation.",
+    "causal_interpretation": "Plot location or RNA program label does not establish a perturbation effect or functional endpoint role.",
+    "source_evidence": [
+      {
+        "source_id": "dominant",
+        "lines": [
+          158,
+          179
+        ],
+        "cell": 4,
+        "evidence_kind": "source_code"
+      },
+      {
+        "source_id": "dominant",
+        "lines": [
+          596,
+          625
+        ],
+        "cell": 8,
+        "evidence_kind": "source_code"
+      },
+      {
+        "source_id": "dominant",
+        "lines": [
+          826,
+          836
+        ],
+        "cell": 10,
+        "evidence_kind": "historical_notebook_output"
+      },
+      {
+        "source_id": "dominant",
+        "lines": [
+          1071,
+          1078
+        ],
+        "cell": 15,
+        "evidence_kind": "notebook_markdown"
+      }
+    ]
+  },
+  "subtype_annotations": {
+    "status": "Provisional manually assigned labels on transcriptome-derived Leiden clusters; source describes them as provisional despite per-label confidence fields.",
+    "attached_to_h5mu_by_this_notebook": false,
+    "attach_method": "Join exported annotated cell assignments by exact full cell identifier to the frozen H5MU. Verify one row per cell and equal cell sets. The annotation export reset_index().rename({'index':'cell_id'}) is intended to supply cell_id; inspect actual CSV header because a named AnnData index may retain a different column name.",
+    "marker_context": "Cdh5 is normalized marker expression, not a classifier or physiological endpoint.",
+    "clustering": {
+      "population": "all 4095 guide-positive cells in rna modality",
+      "raw_count_source_historical": "rna.layers['counts']",
+      "gene_filter": "min_cells=3",
+      "normalization": "normalize_total(target_sum=1e4) + log1p",
+      "pca_source_historical": "cNMF.obsm['X_pca']",
+      "pca_fallback": "rna.obsm['X_pca'], then aligned prepared H5AD; if no prepared H5AD, recompute from up to3000 HVGs. A prepared H5AD lacking PCA raises rather than falling through.",
+      "neighbors": 15,
+      "pcs_requested": 30,
+      "resolution": 0.5,
+      "random_state": 14,
+      "n_clusters_historical": 11,
+      "marker_test": "scanpy rank_genes_groups Wilcoxon cluster versus rest, tie_correct=True, use_raw=False",
+      "annotation_marker_filter": "positive logfoldchanges>0.25, adjusted p<0.05, excluding prefixes MT-/RPL/RPS/HBA/HBB; top50 per cluster, top20 display table",
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1219,
+            1227
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1295,
+            1443
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1453,
+            1477
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1548,
+            1557
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1616,
+            1649
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1904,
+            1908
+          ],
+          "cell": 21,
+          "evidence_kind": "historical_notebook_output"
+        }
+      ]
+    },
+    "clusters": [
+      {
+        "leiden": "0",
+        "annotation": "aCap / aerocyte capillary EC",
+        "short_label": "aCap EC",
+        "confidence_as_written": "high",
+        "analysis_group": "blood_endothelial",
+        "recommendation_as_written": "retain",
+        "historical_n_cells": 1203,
+        "historical_fraction_cells": 0.2937728937728938
+      },
+      {
+        "leiden": "1",
+        "annotation": "gCap / general capillary EC",
+        "short_label": "gCap EC",
+        "confidence_as_written": "high",
+        "analysis_group": "blood_endothelial",
+        "recommendation_as_written": "retain",
+        "historical_n_cells": 1185,
+        "historical_fraction_cells": 0.2893772893772894
+      },
+      {
+        "leiden": "2",
+        "annotation": "aCap-gCap intermediate capillary EC",
+        "short_label": "Intermediate capillary EC",
+        "confidence_as_written": "high",
+        "analysis_group": "blood_endothelial",
+        "recommendation_as_written": "retain",
+        "historical_n_cells": 589,
+        "historical_fraction_cells": 0.14383394383394382
+      },
+      {
+        "leiden": "3",
+        "annotation": "Activated venous endothelial cells",
+        "short_label": "Activated venous EC",
+        "confidence_as_written": "high",
+        "analysis_group": "blood_endothelial",
+        "recommendation_as_written": "retain",
+        "historical_n_cells": 348,
+        "historical_fraction_cells": 0.08498168498168499
+      },
+      {
+        "leiden": "4",
+        "annotation": "Mesenchymal-like / EndMT-like endothelial cells",
+        "short_label": "Mesenchymal-like EC",
+        "confidence_as_written": "medium",
+        "analysis_group": "blood_endothelial_provisional",
+        "recommendation_as_written": "review doublet and QC metrics",
+        "historical_n_cells": 200,
+        "historical_fraction_cells": 0.04884004884004884
+      },
+      {
+        "leiden": "5",
+        "annotation": "AT2-like epithelial mixed/doublet cluster",
+        "short_label": "AT2-like mixed",
+        "confidence_as_written": "medium",
+        "analysis_group": "mixed_or_doublet",
+        "recommendation_as_written": "exclude from primary endothelial analysis",
+        "historical_n_cells": 176,
+        "historical_fraction_cells": 0.04297924297924298
+      },
+      {
+        "leiden": "6",
+        "annotation": "Contractile mural-like / pericyte-like endothelial cells",
+        "short_label": "Mural-like EC",
+        "confidence_as_written": "medium-high",
+        "analysis_group": "blood_endothelial_provisional",
+        "recommendation_as_written": "review doublet and QC metrics",
+        "historical_n_cells": 122,
+        "historical_fraction_cells": 0.029792429792429794
+      },
+      {
+        "leiden": "7",
+        "annotation": "Arterial endothelial cells",
+        "short_label": "Arterial EC",
+        "confidence_as_written": "high",
+        "analysis_group": "blood_endothelial",
+        "recommendation_as_written": "retain",
+        "historical_n_cells": 94,
+        "historical_fraction_cells": 0.022954822954822957
+      },
+      {
+        "leiden": "8",
+        "annotation": "Cycling endothelial cells",
+        "short_label": "Cycling EC",
+        "confidence_as_written": "high",
+        "analysis_group": "blood_endothelial",
+        "recommendation_as_written": "retain as cell state",
+        "historical_n_cells": 68,
+        "historical_fraction_cells": 0.016605616605616606
+      },
+      {
+        "leiden": "9",
+        "annotation": "Lymphatic endothelial cells",
+        "short_label": "Lymphatic EC",
+        "confidence_as_written": "high",
+        "analysis_group": "lymphatic_endothelial",
+        "recommendation_as_written": "analyze separately when appropriate",
+        "historical_n_cells": 63,
+        "historical_fraction_cells": 0.015384615384615385
+      },
+      {
+        "leiden": "10",
+        "annotation": "Myeloid-endothelial mixed/doublet cluster",
+        "short_label": "Myeloid-EC mixed",
+        "confidence_as_written": "high",
+        "analysis_group": "mixed_or_doublet",
+        "recommendation_as_written": "exclude from primary endothelial analysis",
+        "historical_n_cells": 47,
+        "historical_fraction_cells": 0.011477411477411478
+      }
+    ],
+    "annotation_key_source": [
+      {
+        "source_id": "continuous",
+        "lines": [
+          2057,
+          2138
+        ],
+        "cell": 23,
+        "evidence_kind": "source_code"
+      },
+      {
+        "source_id": "continuous",
+        "lines": [
+          2584,
+          2622
+        ],
+        "cell": 23,
+        "evidence_kind": "historical_notebook_output"
+      }
+    ],
+    "arterial_definition": {
+      "cluster": "7",
+      "annotation": "Arterial endothelial cells",
+      "historical_total_cells": 94,
+      "historical_denominator": 4095,
+      "historical_fraction": 0.022954822954822957,
+      "warning": "Cluster0 'aCap / aerocyte capillary EC' is a different cell type. Do not select aCap when the intended endpoint is arterial EC.",
+      "counts_by_mouse_target_control": "not established by the displayed annotation totals; compute from exact cell join and binary guide matrix before any arterial fit",
+      "availability_gate": "No automatic claim that all16 target effects are estimable in94 cells. Report per-mouse × subtype × target support, shared-control overlap, co-target distribution, and explicit missingness.",
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            2060,
+            2074
+          ],
+          "cell": 23,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            2110,
+            2116
+          ],
+          "cell": 23,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            2611,
+            2622
+          ],
+          "cell": 23,
+          "evidence_kind": "historical_notebook_output"
+        }
+      ]
+    },
+    "population_inference_note": "Historical CRT outputs use mouse-only subsets and all available analysis cells. Filtering to arterial or high-confidence blood EC changes the estimand and requires re-estimating effects, not relabeling old CRT rows. Post-treatment transcriptional labels can also change under perturbation; specify and assess the resulting conditional-subtype estimand.",
+    "annotations_need_validation": [
+      "Validate cell IDs, labels, and exact artifact generation against saved source before trusting cluster-number mapping.",
+      "Check per-mouse and per-target support after joining.",
+      "Review doublet/QC flags for clusters4/6; source recommends excluding mixed clusters5/10 from a primary endothelial population; lymphatic9 is distinct.",
+      "Freeze annotation version and comparison population before held-out model evaluation."
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "annotated_cells",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_annotated_cell_assignments.csv.gz",
+      "format": "csv.gz",
+      "columns": [
+        "cell_id (intended; inspect named-index behavior)",
+        "leiden",
+        "cell_annotation",
+        "cell_annotation_short",
+        "annotation_confidence",
+        "analysis_group",
+        "annotation_recommendation"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            2485,
+            2510
+          ],
+          "cell": 23,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            2575,
+            2578
+          ],
+          "cell": 23,
+          "evidence_kind": "historical_notebook_output"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Required for subtype-specific fitting; lacks sample column, join sample from H5MU/cluster assignments."
+    },
+    {
+      "id": "annotation_key",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_annotation_key.csv",
+      "format": "csv",
+      "columns": [
+        "leiden",
+        "annotation",
+        "short_label",
+        "confidence",
+        "analysis_group",
+        "recommendation",
+        "n_cells",
+        "fraction_cells",
+        "color"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            2450,
+            2483
+          ],
+          "cell": 23,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Cluster-to-label provenance and historical count cross-check."
+    },
+    {
+      "id": "cluster_assignments",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_cluster_assignments.csv.gz",
+      "format": "csv.gz",
+      "columns": [
+        "cell_id",
+        "leiden",
+        "sample",
+        "UMAP1",
+        "UMAP2",
+        "total_counts (if present)",
+        "n_genes_by_counts (if present)",
+        "pct_counts_mt (if present)",
+        "n_assigned_guides (if present)",
+        "n_assigned_targets (if present)"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1690,
+            1718
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1794,
+            1797
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1827,
+            1831
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Cell/mouse/cluster join and QC."
+    },
+    {
+      "id": "cluster_sample_composition",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_cluster_sample_composition.csv",
+      "format": "csv",
+      "columns": [
+        "leiden",
+        "sample",
+        "n_cells",
+        "fraction_within_cluster"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1734,
+            1751
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1802,
+            1805
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Per-mouse subtype support."
+    },
+    {
+      "id": "clustering_parameters",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_clustering_parameters.json",
+      "format": "json",
+      "columns": [
+        "count_source",
+        "pca_source",
+        "n_cells",
+        "n_genes_after_min_cells_filter",
+        "min_cells_per_gene",
+        "normalization",
+        "n_neighbors",
+        "n_pcs",
+        "leiden_resolution",
+        "random_state",
+        "DE_method",
+        "DE_multiple_testing",
+        "annotation_marker_filter"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1858,
+            1881
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Freeze actual PCA/count sources and clustering settings."
+    },
+    {
+      "id": "cluster_markers",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_top_markers_for_annotation.csv",
+      "format": "csv",
+      "columns": null,
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1814,
+            1817
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1849,
+            1852
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Review provisional subtype labels; not treatment-response coefficients."
+    },
+    {
+      "id": "all_cluster_de",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/leiden_clustering/IP_GV_leiden_DE_all_genes.csv.gz",
+      "format": "csv.gz",
+      "columns": null,
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            1810,
+            1813
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            1844,
+            1848
+          ],
+          "cell": 21,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Cluster-vs-rest DE, not perturbation-response table."
+    },
+    {
+      "id": "continuous_plot_data",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/continuous_usage_and_Cdh5/IP_GV_P15_P9_P6_P12_continuous_usage_Cdh5_cell_level_data.csv.gz",
+      "format": "csv.gz",
+      "columns": [
+        "cell_id",
+        "UMAP1",
+        "UMAP2",
+        "P15_usage",
+        "P9_usage",
+        "P6_usage",
+        "P12_usage",
+        "Cdh5_expression"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "continuous",
+          "lines": [
+            682,
+            692
+          ],
+          "cell": 8,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "continuous",
+          "lines": [
+            769,
+            783
+          ],
+          "cell": 10,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Only four programs; initial export occurs before subtype annotation cells and is not rewritten afterward."
+    },
+    {
+      "id": "dominant_plot_data",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/selected_program_umap/IP_GV_global_dominant_P15_P9_P6_P12_cell_assignments.csv.gz",
+      "format": "csv.gz",
+      "columns": [
+        "cell_id",
+        "sample",
+        "UMAP1",
+        "UMAP2",
+        "dominant_program",
+        "dominant_program_label",
+        "dominant_usage",
+        "dominant_fraction",
+        "is_prioritized"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "dominant",
+          "lines": [
+            627,
+            646
+          ],
+          "cell": 8,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "dominant",
+          "lines": [
+            725,
+            745
+          ],
+          "cell": 10,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Dominance across all30 programs, not celltype membership."
+    },
+    {
+      "id": "workbook",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Interpretation/Summary/K30_dt2_0/IP_GV_K30_dt2_PerturbNMF_summary.xlsx",
+      "format": "xlsx",
+      "columns": null,
+      "source_evidence": [
+        {
+          "source_id": "workbook",
+          "lines": [
+            52,
+            76
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "workbook",
+          "lines": [
+            990,
+            1001
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "workbook",
+          "lines": [
+            1250,
+            1267
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Derived summary consumer. Defaults match historical CRT_notebook/rna_qc_guides; confirm any override or newer analysis."
+    },
+    {
+      "id": "truncated_program_loadings",
+      "path": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Interpretation/Summary/K30_dt2_0/Program_loadings_long.tsv.gz",
+      "format": "tsv.gz",
+      "columns": [
+        "program_name",
+        "rank",
+        "gene",
+        "loading"
+      ],
+      "source_evidence": [
+        {
+          "source_id": "workbook",
+          "lines": [
+            55,
+            56
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "workbook",
+          "lines": [
+            305,
+            334
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        },
+        {
+          "source_id": "workbook",
+          "lines": [
+            1312,
+            1317
+          ],
+          "cell": null,
+          "evidence_kind": "source_code"
+        }
+      ],
+      "current_existence_verified": false,
+      "purpose": "Top300 genes per program by default. Insufficient as a substitute for complete H5MU loading matrix."
+    }
+  ],
+  "guide_multiplicity": {
+    "definition": "Number of nonzero SCEPTRE guide assignments in each cell, including multiple guides targeting the same gene and controls; not automatically number of distinct real perturbed genes.",
+    "source_matrix": "cNMF.obsm['guide_assignment'] preferred",
+    "historical_ip": {
+      "n_cells": 2849,
+      "mean": 2.374868,
+      "median": 2,
+      "minimum": 1,
+      "maximum": 12,
+      "fraction_single_guide": 0.4563,
+      "fraction_multiguide": 0.5437,
+      "fraction_three_or_more": 0.339768,
+      "count_by_guides": {
+        "1": 1300,
+        "2": 581,
+        "3": 369,
+        "4": 235,
+        "5": 145,
+        "6": 102,
+        "7": 57,
+        "8": 33,
+        "9": 18,
+        "10": 6,
+        "11": 1,
+        "12": 2
+      }
+    },
+    "implications": [
+      "Do not assume a single-target-per-cell design.",
+      "Aggregate guides to targets using authoritative guide_targets; count distinct targets independently.",
+      "Do not use full guide-positive cells as pure controls without excluding real target assignments.",
+      "Re-estimate effects with explicit co-perturbation handling and record overlap-dependent uncertainty."
+    ],
+    "source_evidence": [
+      {
+        "source_id": "guide_histogram",
+        "lines": [
+          185,
+          235
+        ],
+        "cell": 3,
+        "evidence_kind": "source_code"
+      },
+      {
+        "source_id": "guide_histogram",
+        "lines": [
+          375,
+          414
+        ],
+        "cell": 4,
+        "evidence_kind": "historical_notebook_output"
+      }
+    ],
+    "export_root": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100/Evaluation/30_2_0/guide_count_histogram",
+    "files": [
+      "IP_GFP_assigned_guides_per_cell.csv.gz",
+      "IP_GFP_assigned_guides_per_cell_histogram.csv",
+      "IP_GFP_assigned_guides_per_cell_summary.csv",
+      "IP_GFP_assigned_guides_per_cell_metadata.json"
+    ]
+  },
+  "campaign_requirements": [
+    {
+      "id": "native_full_basis",
+      "requirement": "Preserve K30 program names and full loadings; do not restrict fit to four plot programs or reindex against human K150.",
+      "basis": "source_code_plus_modeling_inference"
+    },
+    {
+      "id": "native_subtype_population",
+      "requirement": "Read separate provisional-label artifacts and define all-cell versus blood-EC versus arterial analysis populations explicitly. Native CRT rows are all-cell mouse subsets.",
+      "basis": "source_code"
+    },
+    {
+      "id": "arterial_support",
+      "requirement": "Compute per-mouse, per-target, NTC-only, co-target, and subtype cell counts; leave underidentified effects missing. The historical arterial total is94.",
+      "basis": "historical_output_plus_modeling_inference"
+    },
+    {
+      "id": "no_label_causality",
+      "requirement": "Treat program labels/Cdh5/UMAP as RNA-derived descriptions; require independently defined endpoint data for functional-role inference.",
+      "basis": "source_code_plus_modeling_inference"
+    },
+    {
+      "id": "subtype_label_stability",
+      "requirement": "Document annotation version and whether perturbations alter subtype assignment; avoid interpreting selected post-treatment state subsets as pre-treatment cell identity without validation.",
+      "basis": "modeling_inference"
+    },
+    {
+      "id": "frozen_basis_generalization",
+      "requirement": "With a dictionary fit on all analysis cells, label cross-validation as conditional on a fixed/transductive representation unless the dictionary is rebuilt inside training folds.",
+      "basis": "modeling_inference"
+    },
+    {
+      "id": "dictionary_reproduction",
+      "requirement": "Recover missing PerturbNMF producer/configuration and original loading/preprocessing semantics before regenerating or projecting additional healthy/perturbed cells.",
+      "basis": "unresolved_source_dependency"
+    }
+  ],
+  "portable_hash_policy": "Use pinned Git blob SHA for repository text and LFS SHA256 for original notebooks. Transient audit-copy hashes are intentionally omitted; biological input hashes require Sherlock receipts."
+}

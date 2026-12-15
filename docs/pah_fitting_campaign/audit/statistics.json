@@ -1,0 +1,754 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "edtnguyen/cc-perturbseq-manuscript-analysis",
+  "commit": "e115c2d19eca6c96ced81ffd17b10ea1adef4b23",
+  "status": "Native Gaussian fitting blocked pending explicit estimator, sampling covariance and backend compatibility.",
+  "audit_mode": "Static code and archived text-output inspection; no notebooks executed or current Sherlock data inspected.",
+  "sources": {
+    "edited_crt": {
+      "path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GV_K30_dt2_CRT_calibration_and_discovery_KD_simpleQQ_edited.ipynb.md",
+      "blob": "a9eeef0e23774e81f7433408361f8d51e62bce56"
+    },
+    "baseline_crt": {
+      "path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/IP_GV_K30_dt2_CRT_notebook_bundle/IP_GV_K30_dt2_CRT_calibration_and_discovery.ipynb.md",
+      "blob": "7181cb6c63304df84937bb1f9c65324c766c7089"
+    },
+    "kd_boxplot": {
+      "path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GFP_KD_vs_NTC_control_boxplot.ipynb.md",
+      "blob": "ca68fb953d2071eb7fb24949c0e23d4a4896442b"
+    },
+    "setup": {
+      "path": "recovery/raw_downloads/IP_GV_K30_dt2_CRT_notebook_bundle/setup_programDE_ipgv_mamba.sh",
+      "blob": "0e41917faa07d45b69707fbae860715295118b1f"
+    }
+  },
+  "evidence": {
+    "configuration": {
+      "source_id": "edited_crt",
+      "notebook_cell": 4,
+      "line_start": 124,
+      "line_end": 201
+    },
+    "loaded": {
+      "source_id": "edited_crt",
+      "notebook_cell": 6,
+      "line_start": 224,
+      "line_end": 271
+    },
+    "guides_usage": {
+      "source_id": "edited_crt",
+      "notebook_cell": 7,
+      "line_start": 303,
+      "line_end": 354
+    },
+    "sample_target_output": {
+      "source_id": "edited_crt",
+      "notebook_cell": 7,
+      "line_start": 389,
+      "line_end": 437
+    },
+    "api": {
+      "source_id": "edited_crt",
+      "notebook_cell": 2,
+      "line_start": 80,
+      "line_end": 116
+    },
+    "covariates": {
+      "source_id": "edited_crt",
+      "notebook_cell": 12,
+      "line_start": 1327,
+      "line_end": 1427
+    },
+    "crt_inputs": {
+      "source_id": "edited_crt",
+      "notebook_cell": 14,
+      "line_start": 1444,
+      "line_end": 1544
+    },
+    "ntc_calibration": {
+      "source_id": "edited_crt",
+      "notebook_cell": 15,
+      "line_start": 2159,
+      "line_end": 2310
+    },
+    "selected": {
+      "source_id": "edited_crt",
+      "notebook_cell": 22,
+      "line_start": 2745,
+      "line_end": 2813
+    },
+    "result_table": {
+      "source_id": "edited_crt",
+      "notebook_cell": 24,
+      "line_start": 2822,
+      "line_end": 2895
+    },
+    "stouffer": {
+      "source_id": "edited_crt",
+      "notebook_cell": 24,
+      "line_start": 2897,
+      "line_end": 2947
+    },
+    "discovery_run": {
+      "source_id": "edited_crt",
+      "notebook_cell": 24,
+      "line_start": 2950,
+      "line_end": 2996
+    },
+    "discovery_save": {
+      "source_id": "edited_crt",
+      "notebook_cell": 24,
+      "line_start": 3034,
+      "line_end": 3136
+    },
+    "control_row": {
+      "source_id": "edited_crt",
+      "notebook_cell": 26,
+      "line_start": 3258,
+      "line_end": 3269
+    },
+    "cross_mouse_save": {
+      "source_id": "edited_crt",
+      "notebook_cell": 28,
+      "line_start": 3339,
+      "line_end": 3381
+    },
+    "interpretation": {
+      "source_id": "edited_crt",
+      "notebook_cell": 31,
+      "line_start": 3591,
+      "line_end": 3604
+    },
+    "kd_definition": {
+      "source_id": "edited_crt",
+      "notebook_cell": 9,
+      "line_start": 519,
+      "line_end": 530
+    },
+    "kd_count_resolution": {
+      "source_id": "edited_crt",
+      "notebook_cell": 10,
+      "line_start": 539,
+      "line_end": 615
+    },
+    "kd_bootstrap": {
+      "source_id": "edited_crt",
+      "notebook_cell": 10,
+      "line_start": 617,
+      "line_end": 686
+    },
+    "kd_masks": {
+      "source_id": "edited_crt",
+      "notebook_cell": 10,
+      "line_start": 737,
+      "line_end": 839
+    },
+    "kd_schema": {
+      "source_id": "edited_crt",
+      "notebook_cell": 10,
+      "line_start": 841,
+      "line_end": 989
+    },
+    "kd_equal_mouse": {
+      "source_id": "edited_crt",
+      "notebook_cell": 10,
+      "line_start": 997,
+      "line_end": 1111
+    },
+    "box_configuration": {
+      "source_id": "kd_boxplot",
+      "notebook_cell": 4,
+      "line_start": 118,
+      "line_end": 175
+    },
+    "box_control": {
+      "source_id": "kd_boxplot",
+      "notebook_cell": 10,
+      "line_start": 499,
+      "line_end": 657
+    },
+    "box_schema_output": {
+      "source_id": "kd_boxplot",
+      "notebook_cell": 10,
+      "line_start": 660,
+      "line_end": 819
+    },
+    "box_export": {
+      "source_id": "kd_boxplot",
+      "notebook_cell": 12,
+      "line_start": 827,
+      "line_end": 909
+    },
+    "setup": {
+      "source_id": "setup",
+      "notebook_cell": null,
+      "line_start": 5,
+      "line_end": 12
+    },
+    "setup_install": {
+      "source_id": "setup",
+      "notebook_cell": null,
+      "line_start": 23,
+      "line_end": 101
+    },
+    "baseline_contract": {
+      "source_id": "baseline_crt",
+      "notebook_cell": 22,
+      "line_start": 1524,
+      "line_end": 1796
+    }
+  },
+  "findings": {
+    "program_effect": {
+      "K": 30,
+      "density_threshold": 2,
+      "cnmf_replicates": 100,
+      "mouse_ids": [
+        "IP_GFP",
+        "GV_GFP"
+      ],
+      "archived_n_cells": {
+        "IP_GFP": 2849,
+        "GV_GFP": 1246,
+        "total": 4095
+      },
+      "condition_semantics": "Individual mouse/sample ID; not disease/stimulus condition.",
+      "population": "All selected H5MU cells within mouse; no subtype restriction in CRT.",
+      "real_targets": [
+        "Acvrl1",
+        "Atp13a3",
+        "Bmpr2",
+        "Cav1",
+        "Cdkn1a",
+        "Eif2ak4",
+        "Eng",
+        "Gdf2",
+        "Kcnk3",
+        "Kdr",
+        "Notch1",
+        "Smad4",
+        "Smad9",
+        "Sox17",
+        "Tbx4",
+        "Trp53"
+      ],
+      "guide_counts": {
+        "total": 96,
+        "ntc": 30,
+        "real": 66,
+        "five_guide_targets": [
+          "Cdkn1a",
+          "Notch1"
+        ],
+        "other_real_targets": 4
+      },
+      "input_usage": "u_ik=max(cNMF.X_ik,1e-8)/sum_l max(cNMF.X_il,1e-8)",
+      "effect_name": "beta_clr",
+      "producer_reported_scale": "CLR log-ratio beta",
+      "exact_scale": "UNRESOLVED: exact CLR epsilon, centering, standardization and residualization require actual imported programDE source.",
+      "prepare_defaults": {
+        "eps_quantile": 0.0001,
+        "add_intercept": true,
+        "standardize": true,
+        "numeric_as_category_threshold": "caller sets None"
+      },
+      "standardization_warning": "Caller leaves standardize=True. Do not assert natural-log or standardized absolute coefficient units until helper is inspected.",
+      "test_defaults": {
+        "test_stat": "ols",
+        "propensity_model": "fit_propensity_logistic",
+        "resampling_method": "bernoulli_index",
+        "null_method": "crt",
+        "base_seed": 123,
+        "qq_crossfit": false
+      },
+      "discovery_args": {
+        "B": 5000,
+        "calibrate_skew_normal": true,
+        "return_raw_pvals": true,
+        "return_skew_normal": true,
+        "n_jobs": "min(16,os.cpu_count() or1)"
+      },
+      "covariates": [
+        "pct_counts_mt",
+        "pct_counts_ribo",
+        "log1p(total_counts)",
+        "log1p(n_genes_by_counts)",
+        "log1p(n_assigned_guides)",
+        "log1p(total_guide_umis)"
+      ],
+      "co_targets": "No individual co-target covariates passed by caller. High-MOI mixed-exposure association is not automatically isolated perturbation causality.",
+      "exposure_reference": "Binary guide CSR and gene-union helper; caller gives all mouse cells. KD's NTC-positive target-negative contrast must not be assumed for CRT.",
+      "display_conversion": "approx_relative_log2fc=(30/29)*beta_clr/ln(2)",
+      "conversion_warning": "Compositional coefficient rescaling; not TeloHAEC log2FC estimand and not proof of absolute units.",
+      "se_exported": false,
+      "covariance_exported": false,
+      "test_statistic_column_exported": false,
+      "significance_filtered": false,
+      "evidence": [
+        "configuration",
+        "loaded",
+        "guides_usage",
+        "sample_target_output",
+        "api",
+        "covariates",
+        "crt_inputs",
+        "result_table",
+        "discovery_run"
+      ]
+    },
+    "calibration": {
+      "variant": "rna_qc_guides",
+      "primary_pvalue": "skew",
+      "calibration_B": 1024,
+      "discovery_B": 5000,
+      "ntc_label": "non-targeting",
+      "group_size": 4,
+      "ensembles": 20,
+      "max_groups": 7,
+      "frequency_bins": 5,
+      "group_seed": 7,
+      "crt_seed": 23,
+      "design": "Frequency-bin matched NTC groups via imported helpers; empirical and skew-normal calibrated p-values.",
+      "purpose": "P-value calibration, not coefficient sampling SE/covariance.",
+      "reuse": "Same guides/cells reused across ensembles; not independent biological replicates.",
+      "matching_limit": "Fixed four-guide calibration groups versus five guides for Cdkn1a/Notch1; KD boxplot matches guide count separately.",
+      "bh": "Across all per-mouse long-table rows; missing p replaced with1 for BH only.",
+      "controls": "non-targeting rows are in discovery output and its BH family; real-target QQ filters them for plotting. Exclude controls from biological response population without filtering real rows by FDR.",
+      "cached_results": "File-existence cache lacks input/config/dependency fingerprint checks.",
+      "forbidden_se_recovery": [
+        "beta/normal-quantile(CRT p)",
+        "beta/Stouffer z",
+        "NTC pseudo-group SD as real-beta SE",
+        "null p-value dispersion as effect covariance",
+        "TeloHAEC log2FC/test_statistic shortcut without producer beta/SE identity"
+      ],
+      "evidence": [
+        "configuration",
+        "ntc_calibration",
+        "selected",
+        "result_table",
+        "control_row",
+        "discovery_run"
+      ]
+    },
+    "knockdown": {
+      "purpose": "On-target target-gene RNA QC, a separate estimand from program response.",
+      "count_priority": [
+        "rna.layers['counts']",
+        "rna.layers['raw_counts']",
+        "rna.layers['count']",
+        "rna.X"
+      ],
+      "count_validation": "Sampled nonnegative integer-like values; does not prove raw-count provenance.",
+      "library_size": "Row sum over retained RNA count matrix, not obs.total_counts.",
+      "CPM": "1e6*sum_group(target_gene_counts)/sum_group(library_counts)",
+      "KD_percent": "100*(1-target_CPM/reference_CPM); NaN for nonpositive reference CPM.",
+      "log2FC_CPM": "log2((target_CPM+0.01)/(reference_CPM+0.01)); separate pseudocount ratio.",
+      "target_group": "Within mouse or ALL_pooled, any guide for tested target; NTC not required.",
+      "primary_reference": "ntc_target_excluded: NTC-positive, tested-target-negative; other real targets allowed.",
+      "sensitivity_reference": "ntc_only: NTC-positive, no real targets.",
+      "scopes": [
+        "IP_GFP",
+        "GV_GFP",
+        "ALL_pooled"
+      ],
+      "minimum_cell_flag": 10,
+      "bootstrap": {
+        "B": 1000,
+        "seed": 314159,
+        "method": "Independently resample target/reference cells with replacement; percentile2.5/97.5 KD intervals.",
+        "scope": "Conditional cell sampling, not biological replication; ALL_pooled bootstrap not mouse-stratified.",
+        "SE_exported": false,
+        "covariance_exported": false
+      },
+      "equal_mouse": "Mean of finite per-mouse pseudocount log2CPM ratios, ratio=2^mean, KD=100*(1-ratio). No biological variance estimate.",
+      "evidence": [
+        "kd_definition",
+        "kd_count_resolution",
+        "kd_bootstrap",
+        "kd_masks",
+        "kd_schema",
+        "kd_equal_mouse"
+      ]
+    },
+    "kd_boxplot": {
+      "sample": "IP_GFP",
+      "NTC_draws": 100,
+      "seed": 20260621,
+      "guide_matching": "Exactly real-target guide count (4 or5) sampled uniformly without replacement from30 NTC guides.",
+      "pseudo_target": "Any selected NTC guide, no true tested-target guide.",
+      "pseudo_reference": "Any unselected NTC guide, no selected NTC guide, no true tested-target guide.",
+      "other_real_targets_allowed": true,
+      "readout": "Same target gene as paired real KD.",
+      "plotted_control": "Mean apparent KD across valid pseudo-group draws; one control point per evaluable gene.",
+      "eligibility": "Gene found; finite real KD; >=10 cells in both real groups; >=10 valid NTC draws. A valid draw also has >=10 cells per pseudo group and finite KD.",
+      "archived_targets": 16,
+      "archived_eligible": 15,
+      "absent_final_feature": "Gdf2",
+      "uncertainty_warning": "NTC_control_SD and percentiles describe pseudo-group dispersion in reused cells; not SE of real KD/program beta or biological replicate uncertainty.",
+      "evidence": [
+        "box_configuration",
+        "box_control",
+        "box_schema_output"
+      ]
+    }
+  },
+  "exports": {
+    "discovery": {
+      "relative_to_crt_root": "discovery/rna_qc_guides/{mouse_id}/target_program_CRT.tsv",
+      "columns": [
+        "target_name",
+        "program_name",
+        "p_empirical",
+        "beta_clr",
+        "p_skew",
+        "q_empirical_BH",
+        "q_skew_BH",
+        "approx_relative_log2fc",
+        "condition",
+        "primary_pvalue_type",
+        "primary_pvalue",
+        "primary_q_BH"
+      ],
+      "missing": [
+        "SE",
+        "sampling_variance",
+        "covariance",
+        "test_statistic"
+      ],
+      "significance_filter": false,
+      "evidence": [
+        "result_table",
+        "discovery_save"
+      ]
+    },
+    "cross_mouse": {
+      "relative_to_crt_root": "discovery/rna_qc_guides/cross_mouse_target_program_summary.tsv",
+      "columns": [
+        "target_name",
+        "program_name",
+        "beta_IP_GFP",
+        "p_IP_GFP",
+        "q_IP_GFP",
+        "beta_GV_GFP",
+        "p_GV_GFP",
+        "q_GV_GFP",
+        "same_sign",
+        "signed_stouffer_z",
+        "signed_stouffer_p",
+        "signed_stouffer_q_BH"
+      ],
+      "formula": "z_m=sign(beta_m)*NormalISF(clip(p_m,1e-300,1)/2); z_combined=(z_IP+z_GV)/sqrt(2); p=2*NormalSF(abs(z)); BH on merged rows.",
+      "purpose": "Exploratory p-value combination, not pooled coefficient or SE.",
+      "evidence": [
+        "stouffer",
+        "cross_mouse_save",
+        "interpretation"
+      ]
+    },
+    "ntc_calibration": {
+      "relative_directory": "calibration/{variant}/{mouse_id}",
+      "files": [
+        "ntc_empirical_pvalues.npy",
+        "ntc_skew_pvalues.npy",
+        "crt_null_pvalues.npy",
+        "ntc_empirical_pvalues_wide.tsv",
+        "ntc_skew_pvalues_wide.tsv",
+        "config.json"
+      ],
+      "wide_schema": [
+        "ensemble",
+        "group_id",
+        "one p-value column per program"
+      ],
+      "evidence": [
+        "ntc_calibration"
+      ]
+    },
+    "knockdown": {
+      "relative_directory": "knockdown_estimation",
+      "files": [
+        "target_gene_KD_all_reference_definitions.csv",
+        "target_gene_KD_NTC_target_excluded.csv",
+        "target_gene_KD_NTC_only_sensitivity.csv",
+        "target_gene_KD_NTC_target_excluded_equal_mouse_summary.csv",
+        "KD_estimation_config.json"
+      ],
+      "columns": [
+        "target_name",
+        "sample_scope",
+        "reference_definition",
+        "reference_description",
+        "rna_count_source",
+        "target_gene_found",
+        "matched_rna_features",
+        "n_target_cells",
+        "n_reference_cells",
+        "target_gene_count_sum",
+        "reference_gene_count_sum",
+        "target_library_count_sum",
+        "reference_library_count_sum",
+        "target_pseudobulk_CPM",
+        "reference_pseudobulk_CPM",
+        "target_to_reference_expression_ratio",
+        "target_vs_reference_log2FC_CPM",
+        "knockdown_percent",
+        "knockdown_percent_bootstrap_CI_low",
+        "knockdown_percent_bootstrap_CI_high",
+        "n_valid_bootstrap_replicates",
+        "target_detection_fraction",
+        "reference_detection_fraction",
+        "target_mean_log1p_cell_CPM",
+        "reference_mean_log1p_cell_CPM",
+        "target_median_log1p_cell_CPM",
+        "reference_median_log1p_cell_CPM",
+        "target_mean_assigned_guides",
+        "reference_mean_assigned_guides",
+        "target_mean_other_target_genes",
+        "reference_mean_other_target_genes",
+        "reference_fraction_with_other_targets",
+        "target_fraction_with_NTC",
+        "meets_minimum_cell_count",
+        "status"
+      ],
+      "evidence": [
+        "kd_schema",
+        "kd_equal_mouse"
+      ]
+    },
+    "kd_boxplot": {
+      "relative_directory": "knockdown_estimation/IP_GFP_target_vs_NTC_control",
+      "files": [
+        "IP_GFP_target_vs_NTC_control_per_gene.csv",
+        "IP_GFP_NTC_control_random_draws.csv",
+        "IP_GFP_target_vs_NTC_control_plot_data.csv",
+        "IP_GFP_target_vs_NTC_control_group_summary.csv",
+        "IP_GFP_target_vs_NTC_control_config.json"
+      ],
+      "per_gene_columns": [
+        "target_name",
+        "target_gene_found",
+        "matched_rna_features",
+        "n_target_guides",
+        "n_real_target_cells",
+        "n_real_reference_cells",
+        "real_target_CPM",
+        "real_reference_CPM",
+        "real_target_KD_percent",
+        "n_valid_NTC_draws",
+        "NTC_control_mean_apparent_KD_percent",
+        "NTC_control_median_apparent_KD_percent",
+        "NTC_control_SD",
+        "NTC_control_2.5_percentile",
+        "NTC_control_97.5_percentile",
+        "plot_eligible",
+        "status"
+      ],
+      "draw_columns": [
+        "target_name",
+        "draw",
+        "n_guides_in_pseudo_target",
+        "selected_NTC_guides",
+        "n_pseudo_target_cells",
+        "n_pseudo_reference_cells",
+        "pseudo_target_CPM",
+        "pseudo_reference_CPM",
+        "apparent_KD_percent",
+        "valid_draw"
+      ],
+      "plot_columns": [
+        "target_name",
+        "KD_percent",
+        "group"
+      ],
+      "evidence": [
+        "box_schema_output",
+        "box_export"
+      ]
+    }
+  },
+  "hazards": [
+    {
+      "id": "KD_MISSING_FEATURE_ZERO_LOGFC",
+      "severity": "block_if_consuming_KD",
+      "detail": "Missing genes get zero counts; pseudocount log2FC becomes0. Equal-mouse summary keeps finite log2FC without checking target_gene_found, support or status. Gdf2 must remain missing, not zero effect.",
+      "evidence": [
+        "kd_masks",
+        "kd_schema",
+        "kd_equal_mouse",
+        "box_schema_output"
+      ]
+    },
+    {
+      "id": "KD_ONE_MOUSE_CONCORDANCE",
+      "detail": "all_mice_show_reduction and direction_concordant only require len(finite)>0. One finite mouse can set these true; require explicit n_mice.",
+      "evidence": [
+        "kd_equal_mouse"
+      ]
+    },
+    {
+      "id": "CACHE_COLLISION",
+      "detail": "Baseline and edited notebooks share paths and cache by existence. Use new content-addressed output directory and preserve historical files.",
+      "evidence": [
+        "configuration",
+        "discovery_run",
+        "ntc_calibration",
+        "baseline_contract"
+      ]
+    },
+    {
+      "id": "UNPINNED_DEPENDENCY",
+      "detail": "Setup clones/reuses editable external programDE without pinned HEAD. Setup Python3.10 differs from archived sc-dl Python3.11.14. Capture actual module path, gitHEAD, dirty diff, source hashes and environment.",
+      "evidence": [
+        "api",
+        "setup",
+        "setup_install"
+      ]
+    },
+    {
+      "id": "CONTROL_ROW_IN_DISCOVERY",
+      "detail": "non-targeting appears in discovery and BH family; QQ filtering differs. Separate controls from response population, preserve provenance.",
+      "evidence": [
+        "result_table",
+        "control_row"
+      ]
+    },
+    {
+      "id": "NO_SUBTYPE_EFFECTS",
+      "detail": "Current CRT subsets only sample. Later provisional subtype labels require exact-ID join and re-estimation; they cannot make current all-cell beta arterial-specific.",
+      "evidence": [
+        "crt_inputs"
+      ]
+    },
+    {
+      "id": "COMPOSITIONAL_CONSTRAINT",
+      "detail": "Verify exact transform, then save full-rank contrast basis for constrained30D scores (normally29D CLR), transforming effects and covariance together; do not hide singularity with jitter.",
+      "evidence": [
+        "guides_usage",
+        "result_table"
+      ]
+    },
+    {
+      "id": "MIXED_COEXPOSURE",
+      "detail": "Other real targets occur in both exposure/reference groups; caller adjusts burden but not each co-target. Isolated causal interpretation requires additional assumptions/design.",
+      "evidence": [
+        "covariates",
+        "crt_inputs",
+        "kd_definition"
+      ]
+    }
+  ],
+  "adapter_requirements": [
+    "Freeze H5MU, cell/gene/guide/program ordering, dictionary/loadings and exact score transformation; verify imported helper before reconstructing beta.",
+    "Choose a clearly named estimand: reproduce historical adjusted union association or define a new co-target-adjusted effect. A new design is not the historical CRT beta.",
+    "For verified CLR, construct and save explicit full-rank contrast basis, normally30x29; transform coefficients and covariance together.",
+    "Estimate all eligible real-target effects per physical mouse without CRT-FDR or target-KD significance filtering.",
+    "Use unshrunk finite coefficients with explicit conditional sampling uncertainty and rank/support diagnostics.",
+    "Preserve cross-program and cross-target dependence from shared cells/controls and overlapping guide exposures using joint influence functions or joint within-mouse resampling with identical resamples across targets/programs.",
+    "Do not assume existing finite-effect backend supports arbitrary covariance or a replicate observation map. Inspect its supported diagonal/per-target low-rank/common-error structures and implement/validate any required observation-model extension before native fitting.",
+    "If only marginal SE are retained, label and qualify the diagonal working likelihood; do not call it full covariance.",
+    "Keep mouse identity separate from biological condition. A pooled native-population effect needs an explicit replicate model; two mice do not tightly identify between-mouse population variance.",
+    "For subtype effects, exact-ID join the separate provisional labels and check within-subtype exposure support. Observed labels derived after perturbation define a conditional selected-cell estimand; avoid claiming fixed pre-perturbation subtype causality.",
+    "Keep unsupported observations missing with reasons, including absent Gdf2 target-gene readout; never substitute zeros.",
+    "Maintain explicit cross-species orthology; native program numbers are not TeloHAEC program numbers.",
+    "A frozen non-compositional weighted RNA score is an alternative new estimand requiring defined weights/normalization and complete re-estimation; beta_clr and CRT p-values cannot be reused as its effects."
+  ],
+  "unknowns": [
+    "Current presence, hashes and schemas of Oak data/output files.",
+    "Historical imported programDE path/commit and actual CLR epsilon, centering, standardization, OLS statistic, propensity and null-calibration internals.",
+    "Whether separate genuine SE/covariance artifacts exist outside audited notebook exports.",
+    "Per-mouse target/co-target support and design rank, especially after subtype restriction.",
+    "Verified subtype semantics and join (programs/metadata fragment provides separate annotation artifacts).",
+    "Actual program/loadings ordering and normalization provenance.",
+    "Native biological-condition metadata and human-mouse orthology.",
+    "Observation model extension needed to support native replicate structure and covariance without approximation."
+  ],
+  "path_contract": {
+    "availability": "Code-declared paths with archived outputs; current availability/hashes unknown.",
+    "run_root": "/oak/stanford/groups/engreitz/Users/tri/10xPerturbSeq/analysis/250507_ePAH1_NovaSeq/CRISPR_count/IP_GV_unified_sceptre_cnmf_no_celltype/PerturbNMF/results/IP_GV_skcnmf_K30_dt2_0_n100",
+    "h5mu_relative": "Inference/adata/cNMF_30_2_0.h5mu",
+    "crt_root_relative": "Evaluation/30_2_0/CRT_notebook"
+  },
+  "minimal_cell_schema": {
+    "cells": [
+      "globally_unique_cell_id",
+      "physical_mouse_id",
+      "sample_id",
+      "inclusion/QC flags",
+      "optional verified cell_subtype and annotation version/confidence"
+    ],
+    "programs": [
+      "cell-aligned finite nonnegative Nx30 usage",
+      "ordered program_ids",
+      "frozen loadings/spectra with ordered gene_ids",
+      "dictionary hash",
+      "exact transformation ID/epsilon/normalization",
+      "saved contrast basis when constrained"
+    ],
+    "guides": [
+      "cell-aligned binary cellxguide CSR",
+      "ordered guide_ids",
+      "guide_id->mouse_target_id/control map",
+      "all co-target exposures",
+      "guide burden metrics"
+    ],
+    "covariates": [
+      "pct_counts_mt",
+      "pct_counts_ribo",
+      "total_counts",
+      "n_genes_by_counts",
+      "n_assigned_guides",
+      "total_guide_umis"
+    ],
+    "counts_if_needed": [
+      "count matrix with geneIDs and symbols for KD or alternate RNA scores",
+      "library-size definition"
+    ],
+    "provenance": [
+      "data hashes",
+      "loaded source paths/hashes and commit/dirty state",
+      "environment",
+      "mouse/condition metadata",
+      "orthology map version"
+    ],
+    "notes": [
+      "RNA counts are not required to re-estimate coefficients of frozen usage; they are required for KD or newly defined RNA scores.",
+      "Subtype is optional for all-cell estimand but mandatory for within-subtype fitting.",
+      "Control/guide names repeated across mice are not independent or identical physical observations solely by name."
+    ]
+  },
+  "minimal_effect_schema": {
+    "rows": "Stable target IDs with explicit orthology where applicable.",
+    "coordinates": "Dataset/native biological context, physical mouse/replicate ID and ordered score/contrast ID; condition distinct from replicate.",
+    "required_fields": [
+      "target_id",
+      "mouse_id",
+      "score_id",
+      "effect_estimate",
+      "effect_scale_id",
+      "score_definition_hash",
+      "estimator_id",
+      "n_exposed",
+      "n_reference_or_unexposed",
+      "eligibility",
+      "missing_reason",
+      "variance_or_covariance_reference"
+    ],
+    "covariance_sidecar": [
+      "ordered target/coordinate IDs",
+      "within-target score covariance",
+      "cross-target shared-cell/control covariance or explicitly justified approximation",
+      "uncertainty scope: conditional cell sampling versus biological population",
+      "method/seed and score-basis hash"
+    ],
+    "assertions": [
+      "eligible finite unshrunk effect",
+      "positive modeled marginal variances",
+      "PSD covariance in full-rank score space",
+      "no shared-control pseudo-replication",
+      "no zero-filled missingness",
+      "no significance filtering"
+    ]
+  },
+  "portable_hash_policy": "Use pinned Git blob SHA for repository text and LFS SHA256 for original notebooks. Transient audit-copy hashes are intentionally omitted; biological input hashes require Sherlock receipts."
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "audit_date": "2026-12-15",
+  "repository": "edtnguyen/cc-perturbseq-manuscript-analysis",
+  "branch_inspected": "curation/figure-reproduction-v1",
+  "source_commit": "e115c2d19eca6c96ced81ffd17b10ea1adef4b23",
+  "source_tree_sha": "ef282d7ca6d6dfeda95d1e75efe497b544f7a7cf",
+  "method": "Read every code/markdown cell and archived textual output through the ordinary-Git notebook text mirrors. Original notebooks are Git LFS objects; visual outputs were not audited.",
+  "notebooks": [
+    {
+      "original_path": "recovery/sherlock_notebooks/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/IP_GV_K30_dt2_CRT_notebook_bundle/IP_GV_K30_dt2_CRT_calibration_and_discovery.ipynb",
+      "text_mirror_path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/IP_GV_K30_dt2_CRT_notebook_bundle/IP_GV_K30_dt2_CRT_calibration_and_discovery.ipynb.md",
+      "text_mirror_blob_sha": "7181cb6c63304df84937bb1f9c65324c766c7089",
+      "text_mirror_size_bytes": 73728,
+      "notebook_lfs_sha256": "c09e054a3397568c210cf9c10504e574207f8f7bed7c30c39ea14ef98ad1b171",
+      "notebook_size_bytes": 993762,
+      "cells_total": 28,
+      "code_cells": 16,
+      "markdown_cells": 12,
+      "text_output_blocks": 48,
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/IP_GV_K30_dt2_CRT_notebook_bundle/IP_GV_K30_dt2_CRT_calibration_and_discovery.ipynb.md"
+    },
+    {
+      "original_path": "recovery/sherlock_notebooks/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/IP_GV_unified_SCEPTRE_cNMF.ipynb",
+      "text_mirror_path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/IP_GV_unified_SCEPTRE_cNMF.ipynb.md",
+      "text_mirror_blob_sha": "f57172b5b4aacdcb7bca21ad61f98c44cee51b1b",
+      "text_mirror_size_bytes": 75678,
+      "notebook_lfs_sha256": "cb4ad4093bce8935fc3c9df54421932cae9f83b620fc0bf37fd5049c59e06ef5",
+      "notebook_size_bytes": 100762,
+      "cells_total": 16,
+      "code_cells": 11,
+      "markdown_cells": 5,
+      "text_output_blocks": 19,
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/IP_GV_unified_SCEPTRE_cNMF.ipynb.md"
+    },
+    {
+      "original_path": "recovery/sherlock_notebooks/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GFP_KD_vs_NTC_control_boxplot.ipynb",
+      "text_mirror_path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GFP_KD_vs_NTC_control_boxplot.ipynb.md",
+      "text_mirror_blob_sha": "ca68fb953d2071eb7fb24949c0e23d4a4896442b",
+      "text_mirror_size_bytes": 38655,
+      "notebook_lfs_sha256": "236af21e32180faff24a4bf0569de8c457420c4bd93c75d044b0b1852efe1d47",
+      "notebook_size_bytes": 101642,
+      "cells_total": 16,
+      "code_cells": 9,
+      "markdown_cells": 7,
+      "text_output_blocks": 12,
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GFP_KD_vs_NTC_control_boxplot.ipynb.md"
+    },
+    {
+      "original_path": "recovery/sherlock_notebooks/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GFP_assigned_guides_per_cell_histogram.ipynb",
+      "text_mirror_path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GFP_assigned_guides_per_cell_histogram.ipynb.md",
+      "text_mirror_blob_sha": "da9642d9e528c04ef2c6d6327ca8dd667db5bf49",
+      "text_mirror_size_bytes": 15962,
+      "notebook_lfs_sha256": "f8950f39b2009b18eab3762bd3806d79168587e449db6d7c66f869af968f75ee",
+      "notebook_size_bytes": 26671,
+      "cells_total": 6,
+      "code_cells": 5,
+      "markdown_cells": 1,
+      "text_output_blocks": 8,
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GFP_assigned_guides_per_cell_histogram.ipynb.md"
+    },
+    {
+      "original_path": "recovery/sherlock_notebooks/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GV_K30_dt2_CRT_calibration_and_discovery_KD_simpleQQ_edited.ipynb",
+      "text_mirror_path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GV_K30_dt2_CRT_calibration_and_discovery_KD_simpleQQ_edited.ipynb.md",
+      "text_mirror_blob_sha": "a9eeef0e23774e81f7433408361f8d51e62bce56",
+      "text_mirror_size_bytes": 127852,
+      "notebook_lfs_sha256": "217648d476f931cae1190325d1a0da10a9532548ef927e8cee2e575a4616cc2b",
+      "notebook_size_bytes": 981315,
+      "cells_total": 32,
+      "code_cells": 18,
+      "markdown_cells": 14,
+      "text_output_blocks": 40,
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/IP_GV_K30_dt2_CRT_calibration_and_discovery_KD_simpleQQ_edited.ipynb.md"
+    },
+    {
+      "original_path": "recovery/sherlock_notebooks/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/umap_IP_GV_prioritized_programs.ipynb",
+      "text_mirror_path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/umap_IP_GV_prioritized_programs.ipynb.md",
+      "text_mirror_blob_sha": "3a2ad5e211f161029518a7983537f8c21f4b2e7d",
+      "text_mirror_size_bytes": 31903,
+      "notebook_lfs_sha256": "251af35da625e88c1687ec23c1d139a0ee81c796665ea392efebe63a16414cdd",
+      "notebook_size_bytes": 430356,
+      "cells_total": 16,
+      "code_cells": 8,
+      "markdown_cells": 8,
+      "text_output_blocks": 15,
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/umap_IP_GV_prioritized_programs.ipynb.md"
+    },
+    {
+      "original_path": "recovery/sherlock_notebooks/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/umap_IP_GV_prioritized_programs_continuous_usage_CDH5.ipynb",
+      "text_mirror_path": "recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/umap_IP_GV_prioritized_programs_continuous_usage_CDH5.ipynb.md",
+      "text_mirror_blob_sha": "aed33e45fd1bb7564e71c512a5fe151939f76667",
+      "text_mirror_size_bytes": 82524,
+      "notebook_lfs_sha256": "e87dec9e1b273c58a117f09a4fa8220f038f069407b7dbc83af6f5dceb4bd051",
+      "notebook_size_bytes": 3796384,
+      "cells_total": 25,
+      "code_cells": 14,
+      "markdown_cells": 11,
+      "text_output_blocks": 29,
+      "url": "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/recovery/sherlock_notebook_text/oak/stanford/groups/engreitz/Users/tri/CodeBase/programDE/notebooks/PAH.PerturbSeq/present_figures/umap_IP_GV_prioritized_programs_continuous_usage_CDH5.ipynb.md"
+    }
+  ],
+  "supporting_source_records": {
+    "preprocessing": "audit/preprocessing.json#/sources",
+    "programs": "audit/programs.json#/sources",
+    "statistics": "audit/statistics.json#/sources"
+  },
+  "source_mirror_documentation": [
+    "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/docs/SEARCHING_LFS_NOTEBOOKS.md",
+    "https://github.com/edtnguyen/cc-perturbseq-manuscript-analysis/blob/e115c2d19eca6c96ced81ffd17b10ea1adef4b23/scripts/export_sherlock_notebook_text.py"
+  ],
+  "evidence_namespaces": {
+    "preprocessing": "audit/preprocessing.json",
+    "programs": "audit/programs.json",
+    "statistics": "audit/statistics.json"
+  },
+  "data_verified_on_sherlock": false,
+  "notebooks_executed_in_this_audit": false,
+  "biological_fits_run_in_this_audit": false,
+  "notebook_hash_is_data_hash": false,
+  "public_release_does_not_contain_native_biological_matrices": true
+}

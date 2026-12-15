@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "package": "pahscalable",
+  "version": "0.1.0",
+  "artifact_filename": "TeloHAEC_Scalable_Model_v0_1_Code_Tests_2026-12-07.zip",
+  "artifact_sha256": "d664fa6bd46da48841c276c8881a9a625fd363a68b800a45f66fb3c9b61987c4",
+  "artifact_bytes": 1060840,
+  "prior_artifact_recovered_and_hash_verified_in_this_audit": true,
+  "package_in_this_repository": false,
+  "native_adapter_implemented": false,
+  "architecture": "CPU NumPy/SciPy Bayesian finite-effect Gaussian factor model; no transformer, neural encoder or GPU dependency",
+  "implemented_API": {
+    "ResponseDataset": {
+      "axes": [
+        "target",
+        "coordinate"
+      ],
+      "missingness": "NaN in both y and variance",
+      "variance": "positive finite known diagonal component",
+      "arbitrary_context_slices": true
+    },
+    "ScalableFiniteModel": {
+      "local_error_factors": "B_g = fixed[D,R] * target_scale[g,R]",
+      "shared_error_factors": "U_g = fixed[D,Q] * target_scale[g,Q], one jointly marginalized eta across targets",
+      "arbitrary_nonseparable_native_covariance": false,
+      "replicate_observation_selector": false,
+      "functional_endpoints_and_genetics": "explicitly rejected"
+    },
+    "prepare_CLI": "TeloHAEC three-condition importer only; do not feed native CRT TSV files into it"
+  },
+  "prediction_contract": {
+    "existing_conditional_moments_factors_samples": "latent biological response a",
+    "correlated_observed_coefficient_prediction_implemented": false,
+    "native_observed_predictive_requirement": "At fixed parameters use full C (biology plus sampling error): mean C_HT solve(C_TT,y_T), covariance C_HH-C_HT solve(C_TT,C_TH); then integrate parameter uncertainty. Include conditional noise means and all cross-terms; do not just add total held-out SE squared to latent variance.",
+    "separate_targets": [
+      "latent biological response",
+      "held-out observed coefficient sharing sampling errors",
+      "independent new measurement of the same finite estimand"
+    ],
+    "verification": "Tiny dense conditional-Gaussian reference with nonzero train/test sampling-error cross-blocks."
+  },
+  "source_only_dimensions": {
+    "targets_union": 18717,
+    "targets_common": 18711,
+    "coordinates": 450,
+    "observed_effects": 8421150
+  },
+  "source_release": [
+    {
+      "context": "T_rest",
+      "set": "IGVFDS5535DBWY",
+      "file": "IGVFFI8272AWYJ.tsv.gz",
+      "bytes": 208670713,
+      "md5": "44edfee275cccd272ecafa1f33eca359"
+    },
+    {
+      "context": "T_IL1b",
+      "set": "IGVFDS7516QUII",
+      "file": "IGVFFI7569UJXS.tsv.gz",
+      "bytes": 208548209,
+      "md5": "15d3f8276290e3b010383a6ddfff825f"
+    },
+    {
+      "context": "T_oxLDL",
+      "set": "IGVFDS0042XKHM",
+      "file": "IGVFFI2038EQFS.tsv.gz",
+      "bytes": 208630789,
+      "md5": "443a3f75c4f38ed20ca3f4a94a4ac156"
+    }
+  ],
+  "historical_qualification": {
+    "date": "2026-12-07",
+    "software_tests_passed": 80,
+    "scientific_posterior_validated": false,
+    "two_short_chains_warmup_each": 40,
+    "draws_each": 16,
+    "maximum_Rhat": 3.1226645857442223,
+    "minimum_bulk_ESS": 2.376820931416837,
+    "heldout_model_RMSE": 0.015128354626272092,
+    "heldout_zero_RMSE": 0.012471910447914682,
+    "source": "runs/qualification_summary.json within exact checksum-verified prior package",
+    "new_validation_in_this_audit": false
+  },
+  "native_compatibility_requirements": [
+    "Use distinct source/native coordinates and coordinate-specific prior scales.",
+    "Keep all real target effects regardless CRT significance; map human stable target IDs with explicit orthology.",
+    "Represent valid CLR outcomes in their correct29D subspace; do not add jitter as a substitute for resolving deterministic constraints.",
+    "Implement general target-varying error factors / repeated-observation mapping, or prove the supplied covariance and finite-mouse aggregation meet the existing restricted factor contract.",
+    "If adding B/U covariance to the diagonal component, subtract their diagonal from total marginal variances as appropriate; never count total SE squared and factor diagonals twice.",
+    "Record approximation error, PSD checks, positive diagonal residual, covariance units/axes and sensitivity for any covariance compression.",
+    "Do not present endpoints/native sign blocks/acquisition as ported."
+  ]
+}

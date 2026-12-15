@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "audit_date": "2026-12-15",
+  "scope": "Static pinned-source audit and synthetic software verification only",
+  "source_commit": "e115c2d19eca6c96ced81ffd17b10ea1adef4b23",
+  "handoff_metadata_validation": {
+    "valid": true,
+    "core_documents": 4,
+    "stages": 9,
+    "artifacts": 55,
+    "notebooks": 7,
+    "distinct_audited_source_files": 12,
+    "source_commit": "e115c2d19eca6c96ced81ffd17b10ea1adef4b23",
+    "biological_inputs_verified": false,
+    "native_fitting_ready": false
+  },
+  "preflight_synthetic_tests": {
+    "count": 20,
+    "passed": true,
+    "receipt": "preflight_native_verification.json"
+  },
+  "python_compile_passed": true,
+  "slurm_shell_syntax_passed": true,
+  "biological_matrices_downloaded": false,
+  "sherlock_accessed": false,
+  "sherlock_jobs_submitted": 0,
+  "biological_models_fit_in_this_audit": false,
+  "independent_review": {
+    "programs_and_population_reviewed": true,
+    "statistics_and_fitter_contract_reviewed": true,
+    "changes_incorporated": [
+      "per-target contrast estimability",
+      "additive regression assumptions",
+      "new-cell projection provenance",
+      "scope-specific gates",
+      "singular sampling covariance handling",
+      "correlated observed-coefficient predictive scoring"
+    ]
+  }
+}

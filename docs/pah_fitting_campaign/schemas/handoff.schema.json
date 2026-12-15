@@ -1,0 +1,412 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAH December2026 handoff document schema (audit snapshot, not execution receipts)",
+  "$defs": {
+    "native": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "source_commit",
+        "contract_id",
+        "status",
+        "native_base_path",
+        "artifacts",
+        "preflight_expected",
+        "annotation_expected",
+        "effect_estimation",
+        "known_blockers"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "contract_id": {
+          "type": "string"
+        },
+        "status": {
+          "const": "SOURCE_AUDITED_DATA_UNVERIFIED_FIT_BLOCKED"
+        },
+        "native_base_path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "artifact_id",
+              "sherlock_path",
+              "required_for",
+              "current_existence_verified"
+            ],
+            "properties": {
+              "artifact_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sherlock_path": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "required_for": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "current_existence_verified": {
+                "const": false
+              }
+            }
+          }
+        },
+        "preflight_expected": {
+          "type": "object",
+          "required": [
+            "cells",
+            "programs",
+            "rna_genes",
+            "guide_features",
+            "mice_counts",
+            "target_symbols",
+            "control_target"
+          ],
+          "properties": {
+            "cells": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "programs": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rna_genes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "guide_features": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mice_counts": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "target_symbols": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            },
+            "control_target": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "annotation_expected": {
+          "type": "object",
+          "required": [
+            "cell_id_column",
+            "label_column",
+            "cluster_column",
+            "arterial_label",
+            "arterial_cluster",
+            "arterial_cells"
+          ],
+          "properties": {
+            "cell_id_column": {
+              "type": "string",
+              "minLength": 1
+            },
+            "label_column": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cluster_column": {
+              "type": "string",
+              "minLength": 1
+            },
+            "arterial_label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "arterial_cluster": {
+              "type": "string",
+              "minLength": 1
+            },
+            "arterial_cells": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "effect_estimation": {
+          "type": "object",
+          "required": [
+            "status",
+            "archived_CRT_tables_fit_ready",
+            "per_mouse_estimation_required"
+          ],
+          "properties": {
+            "status": {
+              "const": "NOT_IMPLEMENTED_BY_THIS_HANDOFF"
+            },
+            "archived_CRT_tables_fit_ready": {
+              "const": false
+            },
+            "per_mouse_estimation_required": {
+              "const": true
+            }
+          }
+        },
+        "known_blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      }
+    },
+    "campaign": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "source_commit",
+        "campaign_id",
+        "status",
+        "automatic_job_submission_enabled",
+        "stages",
+        "diagnostic_starting_requirements"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "campaign_id": {
+          "type": "string"
+        },
+        "status": {
+          "const": "HANDOFF_COMPLETE_EXECUTION_PENDING"
+        },
+        "automatic_job_submission_enabled": {
+          "const": false
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "depends_on",
+              "status",
+              "purpose",
+              "actions",
+              "outputs",
+              "exit_gates",
+              "executed_in_this_audit"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^S[0-9]{2}_[a-z_]+$"
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "status": {
+                "type": "string"
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              },
+              "outputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              },
+              "exit_gates": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              },
+              "executed_in_this_audit": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "source_commit",
+        "repository",
+        "source_tree_sha",
+        "notebooks",
+        "data_verified_on_sherlock",
+        "notebooks_executed_in_this_audit",
+        "biological_fits_run_in_this_audit"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "source_tree_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "notebooks": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": [
+              "original_path",
+              "text_mirror_path",
+              "text_mirror_blob_sha",
+              "notebook_lfs_sha256",
+              "url"
+            ],
+            "properties": {
+              "original_path": {
+                "type": "string"
+              },
+              "text_mirror_path": {
+                "type": "string"
+              },
+              "text_mirror_blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "notebook_lfs_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://github.com/"
+              }
+            }
+          }
+        },
+        "data_verified_on_sherlock": {
+          "const": false
+        },
+        "notebooks_executed_in_this_audit": {
+          "const": false
+        },
+        "biological_fits_run_in_this_audit": {
+          "const": false
+        }
+      }
+    },
+    "fitter": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "package",
+        "version",
+        "artifact_sha256",
+        "package_in_this_repository",
+        "native_adapter_implemented",
+        "implemented_API",
+        "prediction_contract"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "package": {
+          "const": "pahscalable"
+        },
+        "version": {
+          "const": "0.1.0"
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "package_in_this_repository": {
+          "const": false
+        },
+        "native_adapter_implemented": {
+          "const": false
+        },
+        "prediction_contract": {
+          "type": "object",
+          "required": [
+            "correlated_observed_coefficient_prediction_implemented"
+          ],
+          "properties": {
+            "correlated_observed_coefficient_prediction_implemented": {
+              "const": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/native"
+    },
+    {
+      "$ref": "#/$defs/campaign"
+    },
+    {
+      "$ref": "#/$defs/provenance"
+    },
+    {
+      "$ref": "#/$defs/fitter"
+    }
+  ]
+}

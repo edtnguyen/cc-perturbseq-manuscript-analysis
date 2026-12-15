@@ -1,0 +1,19 @@
+{
+  "scope": "synthetic HDF5/CSV only; no biological files or Sherlock accessed",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "test_preflight_native.py"
+  ],
+  "working_directory": "/workspace/scratch/532e2d3e1694/pah_native_audit/handoff/scripts",
+  "timestamp_utc": "2026-12-15T01:37:05.464883+00:00",
+  "exit_code": 0,
+  "test_count": 20,
+  "source_sha256": {
+    "preflight_native.py": "913725473c87147206203402323b4a2fcd844ccde65bb927e433ae9e19e40a39",
+    "test_preflight_native.py": "43c23a38a828b35dfe807317a1e2d8f5791ed2721de8c45fb75793cc7f37a458"
+  },
+  "log_file": "preflight_native_unittest.txt"
+}
